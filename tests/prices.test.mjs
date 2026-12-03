@@ -1,0 +1,93 @@
+// Prices live in one place, data/services.json, and every page shows them from there.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildSite, loadData, validateServices } from '../src/build.mjs';
+import { formatPrice } from '../src/html.mjs';
+import { read, json, textOf } from './helpers.mjs';
+
+const services = json('data/services.json');
+
+// The six services from the brief, at these starting prices.
+const BRIEF = [
+  ['Website repairs and improvements', 50, ''],
+  ['Single-page websites', 249, ''],
+  ['Business websites', 499, ''],
+  ['Business automation', 149, ''],
+  ['Bespoke software and dashboards', 399, ''],
+  ['Website maintenance', 29, '/month'],
+];
+
+test('services.json has the six services and prices from the brief', () => {
+  assert.deepEqual(services.services.map((s) => [s.name, s.startingPrice, s.unit]), BRIEF);
+  assert.equal(services.currency, '£');
+  assert.match(services.priceNote, /indicative starting prices/i);
+});
+
+test('services.json passes its own validation', () => {
+  assert.doesNotThrow(() => validateServices(services));
+});
+
+test('validation catches the mistakes an edit could make', () => {
+  const copy = () => JSON.parse(JSON.stringify(services));
+  const broken = [
+    ['no price', (d) => { delete d.services[0].startingPrice; }, /startingPrice/],
+    ['price as text', (d) => { d.services[0].startingPrice = '£50'; }, /startingPrice/],
+    ['zero price', (d) => { d.services[1].startingPrice = 0; }, /startingPrice/],
+    ['duplicate slug', (d) => { d.services[1].slug = d.services[0].slug; }, /used twice/],
+    ['bad slug', (d) => { d.services[0].slug = 'Website Repairs'; }, /slug/],
+    ['missing unit', (d) => { delete d.services[5].unit; }, /unit/],
+    ['empty list', (d) => { d.services[2].included = []; }, /included/],
+    ['no price note', (d) => { d.priceNote = ''; }, /priceNote/],
+  ];
+  for (const [what, breakIt, message] of broken) {
+    const d = copy();
+    breakIt(d);
+    assert.throws(() => validateServices(d), message, what);
+  }
+  assert.throws(() => validateServices({ services: [] }), /non-empty/);
+});
+
+test('prices are written as "from £X", with the unit', () => {
+  assert.equal(formatPrice({ startingPrice: 249, unit: '' }), '£249');
+  assert.equal(formatPrice({ startingPrice: 29, unit: '/month' }), '£29/month');
+  assert.equal(formatPrice({ startingPrice: 1200, unit: '' }), '£1,200');
+  const home = textOf(read('index.html'));
+  const servicesPage = textOf(read('services/index.html'));
+  for (const s of services.services) {
+    const price = formatPrice(s, services.currency);
+    assert.ok(home.includes(`from ${price}`), `home shows "from ${price}"`);
+    assert.ok(servicesPage.includes(`from ${price}`), `services page shows "from ${price}"`);
+    assert.ok(servicesPage.includes(s.summary.replace(/'/g, '’')), `services page shows the ${s.name} summary`);
+  }
+  for (const page of [home, servicesPage]) assert.ok(page.includes(services.priceNote.replace(/'/g, '’')), 'the indicative-prices note is shown');
+});
+
+test('every price on every page comes from the data (data-price matches services.json)', () => {
+  const bySlug = Object.fromEntries(services.services.map((s) => [s.slug, formatPrice(s, services.currency)]));
+  for (const file of ['index.html', 'services/index.html']) {
+    const html = read(file);
+    const found = [...html.matchAll(/data-price="([a-z-]+)">(?:<span class="price-from">from<\/span> <span class="price-amount">)?([^<]+)</g)];
+    assert.equal(found.length, file === 'index.html' ? 6 : 12, `${file}: every service price is tagged`);
+    for (const [, slug, shown] of found) assert.equal(shown, bySlug[slug], `${file}: ${slug}`);
+  }
+  const contact = read('contact/index.html');
+  for (const s of services.services) assert.ok(contact.includes(`>${s.name} (from ${bySlug[s.slug]})</option>`), `contact form offers ${s.name}`);
+});
+
+test('changing a price in the data changes it everywhere on the next build', () => {
+  const data = loadData();
+  data.services.services[1].startingPrice = 275;
+  const built = buildSite(data);
+  for (const file of ['index.html', 'services/index.html', 'contact/index.html']) {
+    assert.ok(built[file].includes('£275'), `${file} shows the new price`);
+    assert.ok(!built[file].includes('£249'), `${file} no longer shows the old one`);
+  }
+});
+
+test('the home job card works out its price line from the data', () => {
+  const data = loadData();
+  data.services.services[0].startingPrice = 45;
+  data.services.services[5].startingPrice = 35;
+  const built = buildSite(data);
+  assert.match(built['index.html'], /data-price-line><span>From £45 one-off<\/span><span>From £35\/month<\/span><\/dd>/);
+});
