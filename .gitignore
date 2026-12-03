@@ -1,0 +1,7 @@
+# Nothing generated or local belongs in Git.
+node_modules/
+*.log
+*.tmp
+*.local.*
+.DS_Store
+Thumbs.db
