@@ -1,0 +1,183 @@
+{
+  "intro": "These are personal projects, built for real use rather than as exercises. I designed, built and tested every one. Private tools are described without their private details; public ones link to the code so you can judge it yourself.",
+  "projects": [
+    {
+      "slug": "onenudge",
+      "name": "OneNudge",
+      "kicker": "Education admin · Automation",
+      "featured": true,
+      "visibility": "public",
+      "problem": "Apprenticeship tutors chase the same things week in, week out: portfolio updates, missing evidence, off-the-job hours, progress reviews. Every reminder to an employer or a student was being written from scratch.",
+      "built": "A small web app that prepares the message for you. Pick the reminder and the tone, add an optional due date and the student's details, and it writes the employer email or the student text. Batch mode works through a list pasted straight from a spreadsheet, with a tick list of what's been sent. It installs like an app and works offline.",
+      "helps": "A reminder that used to mean rewording the same email now takes seconds. Nothing is sent automatically: the tutor checks every message and presses send. Student details never leave the page and aren't stored.",
+      "forYou": "Any job where you send the same kind of message over and over.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Works offline"
+      ],
+      "image": "onenudge",
+      "alt": "OneNudge's reminder dashboard filled in with made-up details: reminder type, tone, student name and employer email, with buttons to prepare an employer email or a student text.",
+      "imageNote": "Made-up student details.",
+      "links": [
+        {
+          "label": "Try it live",
+          "href": "https://onenudge.jsspec.uk"
+        },
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/Jessplayz2021/OneNudge"
+        }
+      ]
+    },
+    {
+      "slug": "radar",
+      "name": "JS SPEC // RADAR",
+      "kicker": "Dashboard · GitHub",
+      "featured": false,
+      "visibility": "private",
+      "problem": "Keeping up with code reviews, pull requests and issues across lots of repositories meant digging through notifications to find the few things that actually needed attention.",
+      "built": "A personal dashboard that runs on your own PC: an inbox of what needs you, a board per team product, a plain-words activity feed, a since-yesterday digest and a viewer for code changes. It's read-only by default, keeps its access token in memory only, and has a demo mode with made-up data.",
+      "helps": "It stays quiet until something needs you, then puts it at the top. Nothing changes on GitHub unless you switch replies on and confirm each one.",
+      "forYou": "A dashboard over the services you already use, showing only what needs action.",
+      "tags": [
+        "Node.js",
+        "APIs",
+        "Dashboard"
+      ],
+      "image": "radar",
+      "alt": "Radar's overview in demo mode: headline counts for what needs you, open pull requests and security issues, a review queue and a chart of merges per week.",
+      "imageNote": "Demo mode: every name and number is made up.",
+      "links": []
+    },
+    {
+      "slug": "portfolio",
+      "name": "jsspec.uk",
+      "kicker": "Website",
+      "featured": false,
+      "visibility": "public",
+      "problem": "A developer portfolio has to show the work, not just list it, and it has to stay quick and cheap to run.",
+      "built": "A static site with three drive modes, Eco, Sport and Race, each its own page with its own design. The Race page builds a searchable, filterable leaderboard in the browser from a snapshot of the Matsumi board. The support form opens an email draft rather than pretending to send anything.",
+      "helps": "No framework, no build step and no dependencies, so it loads fast and runs on free static hosting.",
+      "forYou": "A fast website with no monthly platform fee.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "portfolio",
+      "alt": "The jsspec.uk home page: Jess Bradford's name, a short introduction and a featured project card.",
+      "imageNote": "",
+      "links": [
+        {
+          "label": "Visit jsspec.uk",
+          "href": "https://jsspec.uk"
+        },
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/Jessplayz2021/JSspec-portfolio"
+        }
+      ]
+    },
+    {
+      "slug": "hub",
+      "name": "JS SPEC // HUB",
+      "kicker": "Dashboard · Self-hosted",
+      "featured": true,
+      "visibility": "private",
+      "problem": "A growing family of small apps, each running at its own address on one PC. Knowing which were up, which had fallen over and how to start them again meant remembering far too much.",
+      "built": "One home page for all of them. Each app gets a tile with a live status light, its response time and a 24-hour uptime bar. Live widgets pull the headline numbers from each app, a command palette jumps anywhere, and one start/stop button brings the whole set up or down. It installs like an app and works from a phone over a private connection.",
+      "helps": "Everything is visible at a glance, and an app that's down shows exactly how to bring it back. One button replaces a list of commands.",
+      "forYou": "One screen that shows the state of your tools, your machines or your jobs.",
+      "tags": [
+        "Node.js",
+        "Monitoring",
+        "Installable app"
+      ],
+      "image": "hub",
+      "alt": "The hub's home page with a made-up user: a greeting and clock, an engine-style start and stop button, headline numbers and live widgets from each app.",
+      "imageNote": "Demo set-up with made-up data.",
+      "links": []
+    },
+    {
+      "slug": "matsumi",
+      "name": "JS SPEC // MATSUMI",
+      "kicker": "Spreadsheet to app",
+      "featured": true,
+      "visibility": "private",
+      "problem": "A lap-time leaderboard for a Forza hill climb lived in a spreadsheet. Over time it grew its own classes, benchmarks and rulebook, and keeping all of that straight after every new run was manual work.",
+      "built": "A Windows desktop app that replaces the spreadsheet: a leaderboard, class benchmarks, a garage view per car, a performance-against-time chart and a form that shows where a run will land before you save it. It applies the rulebook automatically, imports the old spreadsheet, takes its own backups (daily, and before every import) and exports a snapshot for the JS SPEC website.",
+      "helps": "Logging a run is quick, and the verdict is instant and consistent every time. The data stays on the PC in a readable file, with automatic backups, and the old spreadsheet still imports.",
+      "forYou": "The spreadsheet your business runs on could be a proper app, with your existing data brought across.",
+      "tags": [
+        "Node.js",
+        "Desktop app",
+        "Spreadsheet import"
+      ],
+      "image": "matsumi",
+      "alt": "The Matsumi dashboard: the fastest time, the number of runs logged, class benchmarks and the start of the performance chart.",
+      "imageNote": "Lap times already published on jsspec.uk.",
+      "links": [
+        {
+          "label": "See the public board",
+          "href": "https://jsspec.uk/race.html"
+        }
+      ]
+    },
+    {
+      "slug": "tune",
+      "name": "JS SPEC // TUNE",
+      "kicker": "Calculator · Web app",
+      "featured": false,
+      "visibility": "public",
+      "problem": "Tuning a car in Forza means setting dozens of sliders, and most guides hand you numbers without saying why.",
+      "built": "A calculator that turns a car's numbers into a full starting tune in the game's menu order, with a range to try and a one-line reason for every value. Track feel buttons apply documented fixes for what you felt on track. Saved builds stay in your browser, with export and import, and the same code runs as a website and as a local app.",
+      "helps": "A sensible base in a minute instead of guesswork, and an explanation you can learn from rather than numbers you have to trust.",
+      "forYou": "Quoting tools, calculators and configurators that show their working.",
+      "tags": [
+        "JavaScript",
+        "Node.js",
+        "Web app"
+      ],
+      "image": "tune",
+      "alt": "Tune with a car filled in: weight, power, drivetrain and class on the left, the tuning style in the middle and the Track feel fixes on the right.",
+      "imageNote": "",
+      "links": [
+        {
+          "label": "Try it live",
+          "href": "https://tune.jsspec.uk"
+        },
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/Jessplayz2021/js-spec-tune"
+        }
+      ]
+    },
+    {
+      "slug": "garage",
+      "name": "JS SPEC // GARAGE DRAFT",
+      "kicker": "Game · Data model",
+      "featured": false,
+      "visibility": "public",
+      "problem": "A board full of real lap times is a lot of data. Could it predict how fast a new build would be, and be honest about how sure it is?",
+      "built": "A car-building draft game. You're dealt a budget, a class cap and some cars, build within the limits, and a model fitted on real runs predicts the lap time with an error band you can trace. Daily deals, scoring, streaks and trophies keep it fun.",
+      "helps": "A prediction you can check against reality, with its margin of error shown rather than hidden.",
+      "forYou": "Turning the data you already collect into estimates you can trust, and check.",
+      "tags": [
+        "Node.js",
+        "Modelling",
+        "Game"
+      ],
+      "image": "garage",
+      "alt": "Garage Draft's lobby: a choice between two game modes, a daily deal and a random deal, and the four steps of a draft.",
+      "imageNote": "Running on a board of already-public lap times.",
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/Jessplayz2021/js-spec-garage"
+        }
+      ]
+    }
+  ]
+}

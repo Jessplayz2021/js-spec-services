@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;none&#39;; object-src &#39;none&#39;; frame-src &#39;none&#39;; base-uri &#39;none&#39;; manifest-src &#39;self&#39;; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Contact and enquiries | JS SPEC // SERVICES</title>
+<meta name="description" content="Enquire about a website, automation or bespoke software. The form prepares an email in your own email app; nothing is stored and an enquiry commits you to nothing.">
+<link rel="canonical" href="https://services.jsspec.uk/contact/">
+<meta name="theme-color" content="#202423">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JS SPEC // SERVICES">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Contact and enquiries | JS SPEC // SERVICES">
+<meta property="og:description" content="Enquire about a website, automation or bespoke software. The form prepares an email in your own email app; nothing is stored and an enquiry commits you to nothing.">
+<meta property="og:url" content="https://services.jsspec.uk/contact/">
+<meta property="og:image" content="https://services.jsspec.uk/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JS SPEC // SERVICES: Built properly. Built for you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact and enquiries | JS SPEC // SERVICES">
+<meta name="twitter:description" content="Enquire about a website, automation or bespoke software. The form prepares an email in your own email app; nothing is stored and an enquiry commits you to nothing.">
+<meta name="twitter:image" content="https://services.jsspec.uk/assets/img/og.png">
+<meta name="twitter:image:alt" content="JS SPEC // SERVICES: Built properly. Built for you.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=60fcaeadea">
+<script src="/assets/js/head.js?v=ec678ae1d7"></script>
+<script type="module" src="/assets/js/site.js?v=160bbea513"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav shell" aria-label="Main">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">JS</span>
+      <span class="brand-name">JS SPEC <span class="brand-sub">// SERVICES</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="/services/">Services</a></li><li><a href="/work/">Work</a></li><li><a href="/about/">About</a></li>
+      </ul>
+      <a class="btn btn-primary btn-small nav-cta" href="/contact/" aria-current="page">Start an enquiry</a>
+    </div>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-hero page-hero-aside shell" aria-labelledby="page-title">
+  <div class="page-hero-copy">
+    <p class="eyeline">Contact</p>
+    <h1 id="page-title" class="display display-sub">Tell me about<br><span class="accent">the job.</span></h1>
+    <p class="lead">A rough idea is plenty. The form turns your answers into an email that you send from your own email app. Nothing is stored, and an enquiry commits you to nothing.</p>
+  </div>
+  <section class="aside-card next-card" aria-labelledby="next-title">
+    <h2 id="next-title">What happens next</h2>
+    <ol class="mini-steps" role="list">
+      <li><span aria-hidden="true">1</span><p><strong>You send the email</strong> from your own email app, so you keep a copy.</p></li>
+      <li><span aria-hidden="true">2</span><p><strong>I reply</strong> with questions, ideas and a clear price.</p></li>
+      <!-- JESS: if you want to promise a reply time (for example "within two working days"), add it to the step above. -->
+      <li><span aria-hidden="true">3</span><p><strong>You decide.</strong> No obligation and no follow-up sales emails.</p></li>
+    </ol>
+  </section>
+</section>
+
+<div class="shell contact-grid">
+  <section class="form-card" aria-labelledby="form-title">
+    <h2 id="form-title">Project enquiry</h2>
+    <p class="form-intro">Everything is required unless it says optional. Pressing <strong>Open email draft</strong> opens your email app with all of this filled in; you check it and press send.</p>
+    <noscript><p class="notice">JavaScript is off, so this form can’t check your answers or write the email for you. The button may still open your email app. If it doesn’t, email the same details to <a href="mailto:jsspec.contact@gmail.com">jsspec.contact@gmail.com</a>.</p></noscript>
+
+    <div class="error-summary" id="error-summary" tabindex="-1" hidden aria-labelledby="error-summary-title">
+      <h3 id="error-summary-title">Please check your enquiry</h3>
+      <ul id="error-list"></ul>
+    </div>
+
+    <form id="enquiry-form" class="enquiry-form" action="mailto:jsspec.contact@gmail.com" method="post" enctype="text/plain" data-email="jsspec.contact@gmail.com">
+      <div class="field-row">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+          <p class="field-error" id="f-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-business">Business name <span class="optional">(optional)</span></label>
+          <input id="f-business" name="business" type="text" autocomplete="organization" maxlength="120">
+          <p class="field-error" id="f-business-error" hidden></p>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="254">
+          <p class="field-error" id="f-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-service">Type of service</label>
+          <div class="select-wrap">
+            <select id="f-service" name="service" required>
+              <option value="">Choose a service</option>
+              <option value="website-repairs" data-name="Website repairs and improvements">Website repairs and improvements (from £50)</option><option value="single-page-websites" data-name="Single-page websites">Single-page websites (from £249)</option><option value="business-websites" data-name="Business websites">Business websites (from £499)</option><option value="business-automation" data-name="Business automation">Business automation (from £149)</option><option value="bespoke-software" data-name="Bespoke software and dashboards">Bespoke software and dashboards (from £399)</option><option value="website-maintenance" data-name="Website maintenance">Website maintenance (from £29/month)</option>
+              <option value="not-sure" data-name="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <p class="field-error" id="f-service-error" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-description">About the project</label>
+        <p class="field-hint" id="f-description-hint">What it is, what you have now and what you’d like to change. Links to sites you like are useful too.</p>
+        <textarea id="f-description" name="description" rows="7" required minlength="20" maxlength="2000" aria-describedby="f-description-hint"></textarea>
+        <p class="field-error" id="f-description-error" hidden></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-budget">Estimated budget <span class="optional">(optional)</span></label>
+          <div class="select-wrap">
+            <select id="f-budget" name="budget">
+              <option value="">Prefer not to say</option>
+              <option value="Under £250">Under £250</option><option value="£250 to £500">£250 to £500</option><option value="£500 to £1,000">£500 to £1,000</option><option value="£1,000 to £2,500">£1,000 to £2,500</option><option value="Over £2,500">Over £2,500</option><option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <p class="field-error" id="f-budget-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-date">Ideal completion date <span class="optional">(optional)</span></label>
+          <input id="f-date" name="date" type="date">
+          <p class="field-error" id="f-date-error" hidden></p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Open email draft <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn btn-secondary js-only" type="button" id="copy-enquiry">Copy enquiry</button>
+      </div>
+      <p class="form-small js-only">No email app on this device? Use <strong>Copy enquiry</strong> and paste it into an email to <a href="mailto:jsspec.contact@gmail.com">jsspec.contact@gmail.com</a>.</p>
+      <p class="form-small no-js-only">No email app on this device? Send the same details from any email account to <a href="mailto:jsspec.contact@gmail.com">jsspec.contact@gmail.com</a>.</p>
+    </form>
+
+    <div class="result" id="enquiry-result" tabindex="-1" hidden aria-labelledby="result-title">
+      <h3 id="result-title">Your enquiry is ready</h3>
+      <p id="result-message">Your email app should have opened with everything filled in. Check it and press send.</p>
+      <p>Nothing opened? Copy the enquiry below and send it to <a href="mailto:jsspec.contact@gmail.com">jsspec.contact@gmail.com</a> from whatever email you use.</p>
+      <label class="result-label" for="enquiry-text">Your enquiry</label>
+      <textarea id="enquiry-text" class="enquiry-text" readonly rows="12"></textarea>
+      <div class="form-actions">
+        <button class="btn btn-secondary" type="button" id="copy-result">Copy enquiry</button>
+        <a class="btn btn-ghost" id="reopen-mail" href="mailto:jsspec.contact@gmail.com">Open email app again</a>
+      </div>
+    </div>
+    <p class="sr-only" id="form-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <aside class="contact-aside" aria-label="About enquiries">
+    <section class="aside-card" aria-labelledby="email-title">
+      <h2 id="email-title">Prefer plain email?</h2>
+      <p>Write to me directly at</p>
+      <p class="email-big"><a href="mailto:jsspec.contact@gmail.com">jsspec.contact@gmail.com</a></p>
+      <button class="btn btn-secondary btn-small js-only" type="button" data-copy="jsspec.contact@gmail.com">Copy address</button>
+      <p class="sr-only" id="copy-address-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="aside-card aside-quiet" aria-labelledby="know-title">
+      <h2 id="know-title">Good to know</h2>
+      <ul class="ticks" role="list">
+        <li><svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>An enquiry commits you to nothing.</span></li>
+        <li><svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>This form doesn’t send or store anything itself. It only prepares an email.</span></li>
+        <li><svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Working around Surrey and remotely across the UK.</span></li>
+        <li><svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How your details are handled: <a href="/privacy/">privacy</a>.</span></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span class="brand-name">JS SPEC <span class="brand-sub">// SERVICES</span></span>
+      </a>
+      <p>Independent websites, automation and bespoke software for businesses around Surrey and remotely across the UK.</p>
+      <p class="footer-motto">Built properly. Built for you.</p>
+    </div>
+    <nav class="footer-col" aria-label="Footer">
+      <h2 class="footer-heading">This site</h2>
+      <ul>
+        <li><a href="/services/">Services and prices</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h2 class="footer-heading">Elsewhere</h2>
+      <ul>
+        <li><a href="https://jsspec.uk">jsspec.uk</a></li>
+        <li><a href="https://github.com/Jessplayz2021">GitHub</a></li>
+        <li><a href="https://github.com/Jessplayz2021/js-spec-services">This site's source</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading">Get in touch</h2>
+      <ul>
+        <li><a href="/contact/">Enquiry form</a></li>
+        <li><a class="footer-email" href="mailto:jsspec.contact@gmail.com">jsspec.contact<wbr>@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell footer-base">
+    <span>© 2026 Jess Bradford · JS SPEC</span>
+    <span>No cookies, no trackers, no analytics.</span>
+  </div>
+</footer>
+</body>
+</html>

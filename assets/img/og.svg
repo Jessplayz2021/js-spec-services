@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="0.9" cy="0" r="0.75">
+      <stop offset="0" stop-color="#4e8a62" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#4e8a62" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#a9d9b5" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx="0.3" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridmask"><rect width="1200" height="630" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1200" height="630" fill="#202423"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#grid)" mask="url(#gridmask)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+    <rect x="80" y="76" width="64" height="64" rx="15" fill="#303030"/>
+    <rect x="81" y="77" width="62" height="62" rx="14" fill="none" stroke="#a9d9b5" stroke-opacity=".22" stroke-width="2"/>
+    <text x="112" y="118" text-anchor="middle" font-size="29" font-weight="800" letter-spacing="-1.4" fill="#a9d9b5">JS</text>
+    <text x="166" y="117" font-size="24" font-weight="800" letter-spacing="2.6" fill="#eef3ef">JS SPEC <tspan fill="#a9d9b5" font-weight="700">// SERVICES</tspan></text>
+    <text x="76" y="318" font-size="104" font-weight="850" letter-spacing="-6.5" fill="#eef3ef">Built properly.</text>
+    <text x="76" y="428" font-size="104" font-weight="850" letter-spacing="-6.5" fill="#a9d9b5">Built for you.</text>
+    <line x1="80" y1="502" x2="1120" y2="502" stroke="#36453f" stroke-width="2"/>
+    <text x="80" y="556" font-size="27" font-weight="600" fill="#c6d2cb">Websites · Automation · Bespoke software</text>
+    <text x="1120" y="556" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="25" font-weight="700" fill="#a9d9b5">services.jsspec.uk</text>
+  </g>
+</svg>

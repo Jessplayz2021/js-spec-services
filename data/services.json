@@ -1,0 +1,125 @@
+{
+  "currency": "£",
+  "priceNote": "These are indicative starting prices, not fixed quotes. Every job is different, so you'll get a clear price for yours before any work starts.",
+  "services": [
+    {
+      "slug": "website-repairs",
+      "name": "Website repairs and improvements",
+      "startingPrice": 50,
+      "unit": "",
+      "short": "Broken forms, slow pages, a layout that falls apart on a phone. Sorted.",
+      "summary": "You already have a website, but something isn't right. I find the cause, fix it properly and tell you in plain English what changed.",
+      "whoFor": [
+        "Sites that look wrong or break on a phone",
+        "Contact forms that have quietly stopped working",
+        "Slow pages, broken links and out-of-date details",
+        "Small changes your current provider charges a fortune for"
+      ],
+      "included": [
+        "A clear price before I touch anything",
+        "The fix, checked on phones, tablets and desktops",
+        "A short note of what was changed and why",
+        "A straight answer if your platform rules out a proper fix"
+      ]
+    },
+    {
+      "slug": "single-page-websites",
+      "name": "Single-page websites",
+      "startingPrice": 249,
+      "unit": "",
+      "short": "One sharp page that says who you are and how to reach you.",
+      "summary": "Everything a customer needs on one fast page: what you do, where you are, why they should pick you and how to get in touch. For when you need to be found, not a forty-page brochure.",
+      "whoFor": [
+        "Sole traders and new businesses",
+        "Garages, trades and workshops that need to be found online",
+        "A product, event or launch that needs its own page"
+      ],
+      "included": [
+        "Designed and built for you, not a downloaded template",
+        "Works properly on phones, tablets and desktops",
+        "Your contact details, opening hours and directions",
+        "Search basics: page titles, descriptions and sharing previews",
+        "Help getting it live on your own domain name",
+        "No tracking or advertising scripts"
+      ]
+    },
+    {
+      "slug": "business-websites",
+      "name": "Business websites",
+      "startingPrice": 499,
+      "unit": "",
+      "short": "A proper multi-page site for a business that wants to be taken seriously.",
+      "summary": "Room for your services, your work, who you are and how to get in touch. Built to load fast, read well and stay easy to keep up to date.",
+      "whoFor": [
+        "Small businesses with an outdated website, or none at all",
+        "Engineering, machinery and automotive firms that need to show what they do",
+        "Startups that need to look credible from day one"
+      ],
+      "included": [
+        "Pages planned around what your customers actually look for",
+        "Designed and built for you, not a downloaded template",
+        "Accessible navigation and forms on every screen size",
+        "An enquiry route that actually reaches you",
+        "Search basics on every page",
+        "A walkthrough of how to update it, or optional maintenance"
+      ]
+    },
+    {
+      "slug": "business-automation",
+      "name": "Business automation",
+      "startingPrice": 149,
+      "unit": "",
+      "short": "Stop doing the same job by hand every week.",
+      "summary": "If someone in your business copies data between spreadsheets, rewrites the same emails or builds the same report every Friday, it can usually be automated. I build small tools that do the dull part and leave the decisions to you.",
+      "whoFor": [
+        "Repetitive admin: reminders, emails, reports and data entry",
+        "Spreadsheets that have grown into a part-time job",
+        "Moving information between systems that don't talk to each other"
+      ],
+      "included": [
+        "A proper look at how the job is done today",
+        "A small, focused tool that does that one job well",
+        "Automated tests, so it keeps doing the right thing",
+        "Plain-English notes on how to use it"
+      ]
+    },
+    {
+      "slug": "bespoke-software",
+      "name": "Bespoke software and dashboards",
+      "startingPrice": 399,
+      "unit": "",
+      "short": "Software shaped around how your business actually works.",
+      "summary": "When off-the-shelf software is too big, too expensive or never quite fits, a small bespoke tool often does: a job board, an internal dashboard, a calculator, a tracker. Built for your team and nobody else's.",
+      "whoFor": [
+        "Workshops and garages tracking jobs, parts or vehicles",
+        "Teams that need one screen showing what matters today",
+        "Businesses that can't justify thousands a year in licences"
+      ],
+      "included": [
+        "A first version focused on the job that matters most",
+        "Your data kept where you want it, including on your own machines",
+        "Automated tests and a review before every release",
+        "Room to grow when you need more"
+      ]
+    },
+    {
+      "slug": "website-maintenance",
+      "name": "Website maintenance",
+      "startingPrice": 29,
+      "unit": "/month",
+      "short": "Someone to keep your site running, so you don't have to.",
+      "summary": "Small updates, fixes and regular checks for a website you already have. Entirely optional: you only need it if you'd rather not deal with updates yourself.",
+      "whoFor": [
+        "Businesses without anyone technical in-house",
+        "Sites that need regular small changes: prices, opening hours, news",
+        "Anyone who wants a second pair of eyes on their site"
+      ],
+      "included": [
+        "Small text and image changes",
+        "Regular checks that pages, forms and links still work",
+        "Fixes for anything that breaks",
+        "Straight answers when you have a question"
+      ]
+    }
+  ]
+}

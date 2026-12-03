@@ -1,0 +1,16 @@
+{
+  "name": "js-spec-services",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JS SPEC // SERVICES - independent websites, automation and bespoke software. A static site built from data/*.json.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/"
+  },
+  "license": "UNLICENSED"
+}
