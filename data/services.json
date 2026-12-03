@@ -108,17 +108,20 @@
       "startingPrice": 29,
       "unit": "/month",
       "short": "Someone to keep your site running, so you don't have to.",
-      "summary": "Small updates, fixes and regular checks for a website you already have. Entirely optional: you only need it if you'd rather not deal with updates yourself.",
+      "summary": "Optional monthly support for a website you already have, with a choice of two plans. Email me to report an issue or request a small update; I'll assess it and keep you updated by email.",
       "whoFor": [
         "Businesses without anyone technical in-house",
         "Sites that need regular small changes: prices, opening hours, news",
         "Anyone who wants a second pair of eyes on their site"
       ],
       "included": [
-        "Small text and image changes",
-        "Regular checks that pages, forms and links still work",
-        "Fixes for anything that breaks",
-        "Straight answers when you have a question"
+        "Care: £29/month, up to 2 requests and 30 minutes of work each month; initial response within 2 working days",
+        "Care Pro: £59/month, up to 4 requests and 60 minutes of work each month; priority handling and a same-working-day initial response for requests received by 7pm",
+        "Both plans include a monthly check of pages, forms and links, plus small updates and fixes within the plan limits",
+        "Support is 6–8pm Monday to Friday, excluding bank holidays; Care Pro requests after 7pm or outside working days receive an initial response on the next working day",
+        "Issues are prioritised by severity first, then by plan; a response is not a promise of a same-day repair",
+        "Larger repairs and additional development are quoted separately and only start with your agreement",
+        "Domains, hosting, advertising and paid third-party services are funded by you unless explicitly included in our agreement"
       ]
     }
   ]
