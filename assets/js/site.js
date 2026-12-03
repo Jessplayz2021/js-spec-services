@@ -34,13 +34,13 @@ function setUpMenu() {
 
 // ------------------------------------------------------------------ clipboard
 
-async function copyText(text, fallbackField) {
+async function copyText(text, fallbackField, stillCurrent = () => true) {
   try {
     if (!navigator.clipboard || !window.isSecureContext) throw new Error('No clipboard');
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
-    if (fallbackField) {
+    if (fallbackField && stillCurrent()) {
       fallbackField.focus();
       fallbackField.select();
     }
@@ -79,6 +79,7 @@ function setUpEnquiry() {
   const serviceSelect = form.elements.namedItem('service');
   const budgetSelect = form.elements.namedItem('budget');
   const dateInput = form.elements.namedItem('date');
+  let generation = 0;
 
   const rules = () => ({
     services: [...serviceSelect.options].filter((o) => o.value).map((o) => ({ slug: o.value, name: o.dataset.name || o.textContent })),
@@ -147,6 +148,19 @@ function setUpEnquiry() {
     renderSummary([]);
   }
 
+  // A prepared enquiry belongs to the answers at that moment, not later edits.
+  function discardPreparedEnquiry(event) {
+    if (!FIELDS.includes(event.target.name)) return;
+    generation += 1;
+    const wasVisible = !result.hidden;
+    result.hidden = true;
+    output.value = '';
+    reopen.removeAttribute('href');
+    if (wasVisible) status.textContent = 'Your answers changed. Prepare the enquiry again.';
+  }
+  form.addEventListener('input', discardPreparedEnquiry);
+  form.addEventListener('change', discardPreparedEnquiry);
+
   // Once a field has been flagged, clear its message as soon as it's fixed (no new errors while typing).
   form.addEventListener('input', (event) => {
     const field = event.target.name;
@@ -166,6 +180,7 @@ function setUpEnquiry() {
       return null;
     }
     clearErrors();
+    generation += 1;
     const email = composeEmail(checked.data, { site: SITE_HOST });
     const href = mailtoHref(address, email);
     output.value = plainText(address, email);
@@ -197,13 +212,19 @@ function setUpEnquiry() {
     const ready = prepare();
     if (!ready) return;
     showResult('Here’s your enquiry. Paste it into a new email to the address above.');
-    const ok = await copyText(output.value, output);
+    const current = generation;
+    const stillCurrent = () => generation === current;
+    const ok = await copyText(output.value, output, stillCurrent);
+    if (!stillCurrent()) return;
     status.textContent = ok ? 'Enquiry copied. Paste it into an email.' : 'Couldn’t copy automatically. The enquiry is selected: press Ctrl+C, or Cmd+C on a Mac.';
     resultMessage.textContent = ok ? `Copied. Paste it into a new email to ${address} and send it.` : 'Couldn’t copy automatically, so the enquiry below is selected. Press Ctrl+C (Cmd+C on a Mac) to copy it.';
   });
 
   document.getElementById('copy-result').addEventListener('click', async () => {
-    const ok = await copyText(output.value, output);
+    const current = generation;
+    const stillCurrent = () => generation === current;
+    const ok = await copyText(output.value, output, stillCurrent);
+    if (!stillCurrent()) return;
     status.textContent = ok ? 'Enquiry copied.' : 'Couldn’t copy automatically. The enquiry is selected: press Ctrl+C, or Cmd+C on a Mac.';
   });
 }
