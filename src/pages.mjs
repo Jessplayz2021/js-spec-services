@@ -183,7 +183,6 @@ function servicesPage(site, services) {
     <div class="price-board-intro">
       <h2 id="price-board-title" class="price-board-title">Starting prices</h2>
       <p class="price-note">${icon.lock}<span>${services.priceNote}</span></p>
-      <!-- JESS: if it's true, add a VAT line here, for example "Not VAT-registered, so the price is the price." Only once you've confirmed your VAT status. -->
     </div>
     <div class="price-board-main">
       <table class="price-table">
@@ -228,10 +227,11 @@ function servicesPage(site, services) {
   <div class="faq-list">
     <details><summary>Why “from”?</summary><p>Because a three-page site for a sole trader and a twelve-page site with a booking system aren’t the same job. The starting price is where each service begins; your price depends on what you actually need, and you’ll know it before anything starts.</p></details>
     <details><summary>Does an enquiry cost anything?</summary><p>No. Asking is free and commits you to nothing. You’ll get a price for your job, and nothing happens unless you say yes.</p></details>
-    <details><summary>Do I have to pay monthly?</summary><p>Only if you want maintenance. Everything else is priced as a one-off job, and any running costs, such as a domain name, are explained up front.</p></details>
+    <details><summary>How do I pay?</summary><p>For fixed-price projects, 50% is paid up front as a deposit and the other 50% on completion, unless we agree something different.</p></details>
+    <details><summary>What if the job changes?</summary><p>Your fixed quote covers the requirements we agree at the start. Anything outside that is quoted separately, and nothing extra goes ahead until you’ve agreed the price.</p></details>
+    <details><summary>Do I have to pay monthly?</summary><p>Only if you want maintenance. Everything else is priced as a one-off job. Any recurring costs or third-party services, such as a domain name or hosting, are agreed with you before anything is set up.</p></details>
     <details><summary>Can you work with what I’ve already got?</summary><p>Usually, yes: that’s what repairs and improvements are for. If your current platform rules out a proper fix, I’ll tell you before you spend anything.</p></details>
     <details><summary>Do you only work around Surrey?</summary><p>No. Local is great, but most work can be done remotely, anywhere in the UK.</p></details>
-    <!-- JESS: add how and when you take payment (for example a deposit, or on completion) once you've decided. -->
   </div>
 </section>
 
@@ -295,16 +295,14 @@ function aboutPage(site) {
   <div class="about-aside">
     <p class="eyeline">The short version</p>
     <h2 id="story-title">How I work with you.</h2>
-    <p class="callout">A clear price first. Plain English throughout. Tested work, and code that’s yours.</p>
+    <p class="callout">A clear price first. Plain English throughout. Tested work that’s yours once it’s paid for.</p>
   </div>
   <div class="prose">
-    <p>Every job starts with a conversation and a fixed quote for your job, agreed before any work begins. While I build, I explain what I’m doing in plain English rather than jargon. Everything is tested before you see it, and when it’s done you get the code and notes on how it works. It’s yours, so you’re never tied to me.</p>
-    <!-- JESS: check you're happy promising a fixed quote up front and that the client owns the code they pay for. Reword this paragraph and the callout above if not. -->
-    <p>I came to software from mechanical engineering, and I still work like an engineer: find out how the thing works, find what can be improved, and build something that makes the job easier.</p>
-    <!-- JESS: add a sentence or two about your engineering background (where you trained or worked), if you're happy for that to be public. -->
+    <p>Every job starts with a conversation and a fixed quote for the requirements we agree, before any work begins. Anything outside that is quoted separately, so there are no surprises on the bill. While I build, I explain what I’m doing in plain English rather than jargon. Everything is tested before you see it, and when it’s done you get the work and notes on how it works.</p>
+    <p>Once it’s paid for, the bespoke work I built for you is yours, so you’re never tied to me. The only thing I keep is my own existing toolkit: the reusable tools and setup I bring to every job.</p>
+    <p>I came to software from mechanical engineering, and I still work like an engineer: find out how the thing works, find what can be improved, and build something that makes the job easier. Engineering taught me to check the details, test properly and write down what I’ve done, and I’ve carried those habits into every piece of software I’ve built since.</p>
     <p>I build my own tools the same way: a lap-time board, a tuning calculator, dashboards, and the tooling that checks my code before it ships. Most of them are about cars. All of them are small, fast and built to be relied on.</p>
     <p>JS SPEC // SERVICES is the same approach, applied to websites, automation and software for businesses that need something built properly without paying agency prices.</p>
-    <!-- JESS: a photo of you, your desk or your car would make this page more personal. Optional: there's room for it beside this text. -->
     <p class="signature">Built with curiosity. <span>JS SPEC</span></p>
   </div>
 </section>
@@ -347,8 +345,7 @@ function contactPage(site, services) {
     <h2 id="next-title">What happens next</h2>
     <ol class="mini-steps" role="list">
       <li><span aria-hidden="true">1</span><p><strong>You send the email</strong> from your own email app, so you keep a copy.</p></li>
-      <li><span aria-hidden="true">2</span><p><strong>I reply</strong> with questions, ideas and a clear price.</p></li>
-      <!-- JESS: if you want to promise a reply time (for example "within two working days"), add it to the step above. -->
+      <li><span aria-hidden="true">2</span><p><strong>I reply</strong> with questions, ideas and a clear price. I aim to reply within two working days.</p></li>
       <li><span aria-hidden="true">3</span><p><strong>You decide.</strong> No obligation and no follow-up sales emails.</p></li>
     </ol>
   </section>

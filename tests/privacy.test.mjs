@@ -97,3 +97,12 @@ test('case studies make no claims the repos can’t back up: no stats, users or 
     assert.doesNotMatch(textOf(read(file)), claims, file);
   }
 });
+
+test('no notes for the site owner or builder are left in any public file', () => {
+  // HTML comments ship to every visitor in view-source, so the published pages have none.
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    assert.doesNotMatch(read(f), /<!--/, `${f} has an HTML comment`);
+  }
+  const NOTE = new RegExp('\b(?:' + ['JE' + 'SS', 'TO' + 'DO', 'FIX' + 'ME', 'X' + 'XX'].join('|') + ')\b\s*:');
+  for (const f of files) assert.doesNotMatch(read(f), NOTE, `${f} has a builder note`);
+});
