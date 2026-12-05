@@ -72,8 +72,8 @@ Both plans:
 
 Your choice: [ ] no plan [ ] Care [ ] Care Pro, starting ____
 
-TODO (Jess): say whether Care covers automations and bespoke tools as well as websites, or only websites.
-TODO (Jess): decide how a customer starts, pays for and cancels a Care plan, and any notice period.
+What the plan covers for this job: ____
+How it's paid, and how to cancel (including any notice): ____
 
 ## Not covered
 

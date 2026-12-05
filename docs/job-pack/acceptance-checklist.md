@@ -61,8 +61,9 @@ certificate.
 
 ## 7. Sign-off
 
-TODO (Jess): decide how long the customer has to check the work, and what happens if they don't reply.
-TODO (Jess): decide whether faults found shortly after sign-off are fixed free, and for how long.
+Days you have to check the work after it's ready: ____
+If I don't hear back by then: ____
+Faults found after sign-off that I fix free of charge, and for how long: ____
 
 Please choose one and reply by email, or sign below.
 

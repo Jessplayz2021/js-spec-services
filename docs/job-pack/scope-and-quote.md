@@ -26,7 +26,6 @@ ____
 - ____
 
 Rounds of changes included before sign-off: ____
-TODO (Jess): decide a standard number of change rounds for each kind of job, or keep setting it per quote.
 
 ## 3. What you'll get
 
@@ -58,13 +57,11 @@ deposit and half on completion, unless we agree something different here: ____
 This is a quote for this job, not the website's starting price.
 
 Note for Jess (delete before sending): every job gets a custom quote. Check the current
-starting prices on the Services page and the launch-pricing decision (IDM #128) before you
-fill in the figures above.
+starting prices on the Services page and your current pricing notes before you fill in
+the figures above.
 
 This quote is valid until: ____
-TODO (Jess): decide how long a quote stays valid.
-TODO (Jess): add a VAT line only once your VAT position is confirmed; don't guess one.
-TODO (Jess): decide cancellation and refund wording (deposit included), and check what consumer rights apply if the customer is an individual rather than a business.
+If you cancel, including what happens to the deposit: ____
 
 ## 6. Third-party costs
 

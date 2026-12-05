@@ -19,8 +19,8 @@ same way: agreed scope, a clear idea of "done", who owns what, and a proper hand
 2. **Fill in the blanks.** `____` means write something; `[ ]` means tick or cross. Delete
    anything that doesn't apply rather than leaving it vague.
 3. **Fill in the price yourself.** The pack has no prices on purpose. Each job gets its own
-   quote; check the starting prices on the Services page and the launch-pricing decision
-   (IDM #128) before you write a figure.
+   quote; check the starting prices on the Services page and your current pricing notes
+   before you write a figure.
 4. **Send the scope and quote and the "who owns what" note together**, and get a clear "yes"
    in writing (an email reply is fine) before you take a deposit or start work.
 5. **Use the acceptance checklist and the hand-over sheet at the end**, and keep the signed
@@ -42,8 +42,8 @@ must **never** be committed here, not even briefly on a branch.
 
 The templates must agree with what the website already says (the Services page, its
 questions about prices and the Privacy page). If you change a term on the site, change it
-here too, and the other way round. Lines starting `TODO (Jess):` are open questions only
-you can answer; settle them and delete the note.
+here too, and the other way round.
+Blanks marked ____ are filled in per job; tick boxes [ ] are ticked or deleted.
 
 Placeholders such as "Customer A" are deliberate. No real customer names, places, prices or
 customer data belong in these files.

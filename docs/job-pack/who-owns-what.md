@@ -60,8 +60,6 @@ numbers, booking details and so on. The UK GDPR and the Data Protection Act 2018
 
 Personal data this job involves: [ ] none [ ] yes: ____
 
-TODO (Jess): if a job handles personal data on the customer's behalf, decide whether you need a short written data-processing agreement for it, and have that wording checked.
-
 Nothing here is a claim that a job meets any law; that depends on how the site or tool is used.
 
 ## Money
@@ -78,4 +76,4 @@ Nothing here is a claim that a job meets any law; that depends on how the site o
   the law requires me to keep, such as invoices.
 - If you later move to another provider, everything they need is already in your name.
 
-TODO (Jess): decide how long you keep a backup copy of a customer's code after hand-over, if at all.
+How long I keep a backup copy of your code after hand-over: ____
