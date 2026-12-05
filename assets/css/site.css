@@ -646,6 +646,27 @@ main:focus { outline: none; }
 .faq-list summary:hover { color: var(--mint); }
 .faq-list details p { max-width: 72ch; padding: 0 0 24px; color: var(--text-2); font-size: 16px; line-height: 1.75; }
 
+/* How a job works: three stages, nine numbered steps joined by a thin line. */
+.job-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.job-stage { padding: 26px 26px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(37, 45, 42, .72); }
+.job-stage:first-child { border-color: #44604f; background: linear-gradient(160deg, #28392f, #232c29 70%); }
+.job-stage-label { display: flex; align-items: baseline; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line-strong); color: var(--eco); font-size: 12px; font-weight: 800; letter-spacing: .16em; line-height: 1.4; text-transform: uppercase; }
+.job-stage-label .mono { color: var(--muted); letter-spacing: .08em; }
+.job-steps { list-style: none; }
+.job-steps li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 0 18px; }
+.job-steps li + li::before { content: ""; position: absolute; top: -18px; left: 19.5px; height: 36px; border-left: 1px dashed var(--line-strong); }
+.job-step-num { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--eco); border-radius: 50%; background: var(--bg-deep); color: var(--eco); font-family: var(--mono); font-size: 14px; font-weight: 700; }
+.job-steps h4 { margin: 0; padding-top: 8px; color: var(--text); font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
+.job-steps p { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.job-own { display: flex; align-items: flex-start; gap: 14px; margin-top: 16px; padding: 22px 26px; border: 1px solid #44604f; border-radius: var(--radius); background: rgba(169, 217, 181, .06); }
+.job-own .icon { width: 22px; height: 22px; margin-top: 2px; color: var(--eco); }
+.job-own p { max-width: 80ch; color: var(--text-2); font-size: 16px; line-height: 1.7; }
+.job-own strong { color: var(--mint); }
+.how-job .fine-print { max-width: 92ch; }
+.how-job .fine-print a, .next-more a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+.next-more { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.next-more a { display: inline-block; padding-block: 6px; }
+
 /* Work page */
 .case-index { margin-top: 40px; }
 .case-index ul { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -974,6 +995,7 @@ html:not(.js) .js-only, html.js .no-js-only { display: none !important; }
   .case-flip .case-media { order: 0; }
   .price-board { grid-template-columns: minmax(0, 1fr); }
   .work-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .job-stages { grid-template-columns: minmax(0, 1fr); }
   .cta-inner { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 
@@ -1015,6 +1037,12 @@ html:not(.js) .js-only, html.js .no-js-only { display: none !important; }
   .field-row > .field { display: block; grid-row: auto; }
   .form-actions .btn { flex: 1 1 100%; }
   .result { padding: 20px 18px; }
+  .job-stage { padding: 22px 20px 6px; }
+  .job-steps li { grid-template-columns: 34px minmax(0, 1fr); gap: 14px; }
+  .job-steps li + li::before { left: 16.5px; }
+  .job-step-num { width: 34px; height: 34px; font-size: 13px; }
+  .job-steps h4 { padding-top: 5px; }
+  .job-own { padding: 20px; }
   /* At 16px a monospace draft wraps mid-address on a phone; the text face fits nearly twice as much. */
   .enquiry-text { padding: 12px 13px; font-family: var(--font); line-height: 1.55; }
   .contact-aside { grid-template-columns: minmax(0, 1fr); }
