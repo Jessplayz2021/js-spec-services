@@ -103,6 +103,7 @@ test('no notes for the site owner or builder are left in any public file', () =>
   for (const f of files.filter((x) => x.endsWith('.html'))) {
     assert.doesNotMatch(read(f), /<!--/, `${f} has an HTML comment`);
   }
-  const NOTE = new RegExp('\b(?:' + ['JE' + 'SS', 'TO' + 'DO', 'FIX' + 'ME', 'X' + 'XX'].join('|') + ')\b\s*:');
+  // Escaped backslashes: in a plain string, '\b' is a backspace character and '\s' is just 's'.
+  const NOTE = new RegExp('\\b(?:' + ['JE' + 'SS', 'TO' + 'DO', 'FIX' + 'ME', 'X' + 'XX'].join('|') + ')\\b\\s*:');
   for (const f of files) assert.doesNotMatch(read(f), NOTE, `${f} has a builder note`);
 });
