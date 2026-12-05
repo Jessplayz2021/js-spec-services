@@ -43,7 +43,6 @@ must **never** be committed here, not even briefly on a branch.
 The templates must agree with what the website already says (the Services page, its
 questions about prices and the Privacy page). If you change a term on the site, change it
 here too, and the other way round.
-Blanks marked ____ are filled in per job; tick boxes [ ] are ticked or deleted.
 
-Placeholders such as "Customer A" are deliberate. No real customer names, places, prices or
-customer data belong in these files.
+Placeholders such as "Customer A" are deliberate. No real customer names, places, addresses,
+prices or customer data belong in these files, and neither does your own business address.
