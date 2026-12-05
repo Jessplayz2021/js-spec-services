@@ -63,3 +63,10 @@ test('the page opens the mail app in exactly one place, behind a cancellable eve
   assert.match(code, /new CustomEvent\('enquiry:mailto', \{ detail: \{ href: ready\.href \}, cancelable: true \}\)/);
   assert.match(code, /if \(form\.dispatchEvent\(handOff\)\) window\.location\.href = ready\.href;/, 'a cancelled event means no navigation, so browser tests never open a real mail app');
 });
+
+test('at 320px the header still fits: the Menu button drops its visible word but keeps its name', () => {
+  const narrow = /@media \(max-width: 359px\) \{([^]*?)\n\}/.exec(css)?.[1] || '';
+  assert.match(narrow, /\.nav-toggle \{[^}]*min-width: 44px;/, 'the button stays at least 44px wide');
+  assert.match(narrow, /\.nav-toggle-label \{[^}]*clip-path: inset\(50%\);/, 'the word is hidden visually only');
+  assert.doesNotMatch(narrow, /display: none/, 'nothing is removed for screen readers');
+});

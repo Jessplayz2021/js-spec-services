@@ -13,6 +13,7 @@ export const PAGES = {
   '/': 'index.html',
   '/services/': 'services/index.html',
   '/work/': 'work/index.html',
+  '/garages/': 'garages/index.html',
   '/about/': 'about/index.html',
   '/contact/': 'contact/index.html',
   '/privacy/': 'privacy/index.html',
