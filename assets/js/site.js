@@ -81,8 +81,9 @@ function setUpEnquiry() {
   const dateInput = form.elements.namedItem('date');
   let generation = 0;
 
+  // Read from the page each time, so the draft always carries the price the page is showing now.
   const rules = () => ({
-    services: [...serviceSelect.options].filter((o) => o.value).map((o) => ({ slug: o.value, name: o.dataset.name || o.textContent })),
+    services: [...serviceSelect.options].filter((o) => o.value).map((o) => ({ slug: o.value, name: o.dataset.name || o.textContent, price: o.dataset.price || '' })),
     budgets: [...budgetSelect.options].map((o) => o.value).filter(Boolean),
     today: todayIso(),
   });
