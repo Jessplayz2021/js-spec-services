@@ -1,11 +1,24 @@
 {
   "currency": "£",
   "priceNote": "These are indicative starting prices, not fixed quotes. Every job is different, so you'll get a clear price for yours before any work starts.",
+  "launchOffer": {
+    "active": true,
+    "label": "Introductory price",
+    "summary": "Introductory starting prices for the first five customers who book at these prices, on their first project with me.",
+    "terms": [
+      "Your place is confirmed once we have agreed a written quote and your deposit has been paid.",
+      "These are still starting prices, not flat quotes: the scope of your job is agreed in a written quote before any work starts.",
+      "For fixed-price projects, 50% is paid up front as a deposit and the other 50% on completion, unless we agree something different.",
+      "Domains, hosting and other third-party costs are separate unless explicitly included in our agreement.",
+      "Care and Care Pro stay at their usual monthly prices."
+    ]
+  },
   "services": [
     {
       "slug": "website-repairs",
       "name": "Website repairs and improvements",
       "startingPrice": 50,
+      "introductoryPrice": 35,
       "unit": "",
       "short": "Broken forms, slow pages, a layout that falls apart on a phone. Sorted.",
       "summary": "You already have a website, but something isn't right. I find the cause, fix it properly and tell you in plain English what changed.",
@@ -26,6 +39,7 @@
       "slug": "single-page-websites",
       "name": "Single-page websites",
       "startingPrice": 249,
+      "introductoryPrice": 149,
       "unit": "",
       "short": "One sharp page that says who you are and how to reach you.",
       "summary": "Everything a customer needs on one fast page: what you do, where you are, why they should pick you and how to get in touch. For when you need to be found, not a forty-page brochure.",
@@ -47,6 +61,7 @@
       "slug": "business-websites",
       "name": "Business websites",
       "startingPrice": 499,
+      "introductoryPrice": 349,
       "unit": "",
       "short": "A proper multi-page site for a business that wants to be taken seriously.",
       "summary": "Room for your services, your work, who you are and how to get in touch. Built to load fast, read well and stay easy to keep up to date.",
@@ -68,6 +83,7 @@
       "slug": "business-automation",
       "name": "Business automation",
       "startingPrice": 149,
+      "introductoryPrice": 99,
       "unit": "",
       "short": "Stop doing the same job by hand every week.",
       "summary": "If someone in your business copies data between spreadsheets, rewrites the same emails or builds the same report every Friday, it can usually be automated. I build small tools that do the dull part and leave the decisions to you.",
@@ -87,6 +103,7 @@
       "slug": "bespoke-software",
       "name": "Bespoke software and dashboards",
       "startingPrice": 399,
+      "introductoryPrice": 299,
       "unit": "",
       "short": "Software shaped around how your business actually works.",
       "summary": "When off-the-shelf software is too big, too expensive or never quite fits, a small bespoke tool often does: a job board, an internal dashboard, a calculator, a tracker. Built for your team and nobody else's.",

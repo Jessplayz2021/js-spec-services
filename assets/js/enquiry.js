@@ -60,7 +60,8 @@ export function longDate(iso) {
 /**
  * Checks the form's values.
  * @param {object} values  { name, business, email, service, description, budget, date } as typed
- * @param {object} rules   { services: [{ slug, name }], budgets: [string], today: 'YYYY-MM-DD' }
+ * @param {object} rules   { services: [{ slug, name, price }], budgets: [string], today: 'YYYY-MM-DD' }
+ *                          (price is the starting price the page showed, e.g. "from £149"; optional)
  * @returns {{ ok: boolean, errors: { field: string, message: string }[], data: object }}
  */
 export function validate(values, { services = [], budgets = [], today = todayIso() } = {}) {
@@ -98,7 +99,7 @@ export function validate(values, { services = [], budgets = [], today = todayIso
   return {
     ok: errors.length === 0,
     errors,
-    data: { name, business, email, service: service ? service.name : '', serviceSlug: slug, description, budget, date },
+    data: { name, business, email, service: service ? service.name : '', serviceSlug: slug, price: service ? oneLine(service.price) : '', description, budget, date },
   };
 }
 
@@ -111,6 +112,7 @@ export function composeEmail(data, { site = 'services.jsspec.uk' } = {}) {
     data.business ? `Business: ${data.business}` : null,
     `Email: ${data.email}`,
     `Service: ${data.service}`,
+    data.price ? `Starting price shown: ${data.price}` : null,
     data.budget ? `Budget: ${data.budget}` : null,
     data.date ? `Ideal completion date: ${longDate(data.date)}` : null,
   ].filter(Boolean);

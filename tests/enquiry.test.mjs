@@ -114,7 +114,7 @@ test('the contact page form matches these rules and uses the one configured addr
   const html = read('contact/index.html');
   assert.ok(html.includes(`data-email="${site.email}"`), 'form carries the address from data/site.json');
   assert.ok(html.includes(`action="mailto:${site.email}"`), 'no-JavaScript fallback opens an email too');
-  const options = [...html.matchAll(/<option value="([^"]*)" data-name="([^"]*)">/g)].map((m) => ({ slug: m[1], name: decode(m[2]) }));
+  const options = [...html.matchAll(/<option value="([^"]*)" data-name="([^"]*)"(?: data-price="[^"]*")?>/g)].map((m) => ({ slug: m[1], name: decode(m[2]) }));
   assert.deepEqual(options, services, 'the service list is the data plus "Not sure yet"');
   const budgets = attrs(html.slice(html.indexOf('id="f-budget"')), 'option', 'value').slice(0, BUDGETS.length + 1).map(decode);
   assert.deepEqual(budgets, ['', ...BUDGETS]);
