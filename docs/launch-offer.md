@@ -13,7 +13,7 @@ work, how to keep track of them and how to end the offer.
 | Website maintenance: Care | £29/month | unchanged |
 | Website maintenance: Care Pro | £59/month | unchanged |
 
-Review by: ____ (month). If the five places aren't filled by then, decide whether to end the
+Review by: March 2027. If the five places aren't filled by then, decide whether to end the
 offer or keep it going. An introductory price shouldn't quietly become the usual price.
 
 ## The switch
