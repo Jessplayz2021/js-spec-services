@@ -43,12 +43,20 @@ Renewal dates to watch: ____
 Email **jsspec.contact@gmail.com** with what's wrong, the page or screen it's on, and a
 screenshot if you can.
 
-Without a Care plan, each fix or change is priced separately before any work starts.
+For 30 days after the work is accepted, I fix anything that doesn't work as agreed, free of
+charge. New features or changes are quoted separately. After those 30 days, without a Care
+plan, each fix or change is priced separately before any work starts.
+
+I keep a backup copy of your code for 90 days after hand-over, then delete it. If you're on a
+Care plan, I keep it for as long as the plan runs.
 
 ## Care plans (optional)
 
 Monthly support for a website, as described on the Services page. Prices are on that page or
 in your quote: ____
+
+Care plans cover websites. Bespoke tools and automations are covered only if your quote says
+so.
 
 | | Care | Care Pro |
 | --- | --- | --- |
@@ -72,11 +80,11 @@ Both plans:
 
 Your choice: [ ] no plan [ ] Care [ ] Care Pro, starting ____
 
-What the plan covers for this job: ____\
-How it's paid, and how to cancel (including any notice): ____
-
-> **Note for Jess (delete before sending):** the plans above are described for websites. For
-> automation or tool jobs, use "What the plan covers for this job" to say what's included.
+What the plan covers for this job: ____ (the website, plus any tool or automation your quote
+says is covered)\
+How it's paid: monthly, in advance.\
+How to cancel: any time, by email, with 30 days' notice.\
+When it starts: from hand-over, or the start of any later month you choose.
 
 ## Not covered
 

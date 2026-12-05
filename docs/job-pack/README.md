@@ -26,6 +26,29 @@ same way: agreed scope, a clear idea of "done", who owns what, and a proper hand
 5. **Use the acceptance checklist and the hand-over sheet at the end**, and keep the signed
    copies with the job.
 
+## Standard terms
+
+The templates already carry these. Change one for a single job only by writing the
+different term into that job's quote.
+
+| Term | Standard | Where it's written |
+| --- | --- | --- |
+| Rounds of changes | 2 before sign-off, unless the quote says otherwise. Extra rounds are quoted. | Scope and quote |
+| Quote valid for | 30 days from the quote date | Scope and quote |
+| VAT | Not VAT registered. Quotes say "No VAT is charged." | Scope and quote |
+| Payment | Half as a deposit before work starts; the balance is due when the work is accepted | Scope and quote, acceptance checklist |
+| Cancelling | Deposit refunded in full before work starts. After that, the amount kept covers the work already done. Individual customers keep their 14-day cancellation right. | Scope and quote |
+| Checking the work | 7 days to check. No reply within 7 days counts as accepted. | Scope and quote, acceptance checklist |
+| Fixes after sign-off | Anything not working as agreed is fixed free for 30 days. New features or changes are quoted. After that, Care or a new quote. | Scope and quote, acceptance checklist, hand-over |
+| Personal data | Where the job handles personal data for the customer, the data-processing terms in "who owns what" apply | Who owns what |
+| Backup of the code | Kept for 90 days after hand-over, then deleted. Kept while a Care plan runs. | Who owns what, hand-over |
+| Care covers | Websites. Bespoke tools and automations only if the quote says so. | Hand-over |
+| Care payment and notice | Monthly, paid in advance. Cancel any time with 30 days' notice. Starts from hand-over or any later month. | Hand-over |
+
+None of these reduces an individual customer's legal rights. The data-processing wording, and
+any wording used with an individual customer, should be checked by someone qualified before
+it's first used.
+
 ## Keep filled-in copies out of this repository
 
 This repository is public, and GitHub Pages serves every file in it, this folder included.

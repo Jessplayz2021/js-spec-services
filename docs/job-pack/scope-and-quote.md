@@ -19,8 +19,9 @@ Customer is: [ ] a business [ ] an individual (consumer)
 >
 > - give them the cancellation information and a cancellation form before they agree. When a
 >   contract is agreed at a distance, for example by email, they usually have 14 days to cancel;
-> - only start work within those 14 days if they ask you to in writing, and keep a record of
->   that request;
+> - only start work within those 14 days if they expressly ask you to in writing, and keep a
+>   record of that request. If they then cancel within the 14 days, they pay a proportionate
+>   amount for the work done up to then;
 > - nothing in this pack limits their legal rights, for example the 14-day cancellation right;
 > - get the wording checked before you use it with an individual customer.
 
@@ -43,7 +44,9 @@ The problem: ____
 - ____
 - ____
 
-Rounds of changes included before sign-off: ____
+Rounds of changes included before sign-off: 2, unless this quote says otherwise. A round is one
+set of changes you send me together after looking at a version. Extra rounds are quoted
+separately (see section 7).
 
 ## 3. What you'll get
 
@@ -65,10 +68,11 @@ If anything I need arrives late, the dates move by the same amount.
 ## 5. Price and payment
 
 Price for the scope above: ____\
-VAT: ____\
+VAT: No VAT is charged.\
 Deposit before work starts: ____\
 Balance on completion: ____\
-Payment terms (when each invoice is due): ____\
+Payment terms: the deposit is due before work starts. The balance is due when the work is
+accepted (see "Checking the work" below).\
 How to pay: ____
 
 Usual terms (from the Services page): for fixed-price jobs, half is paid up front as a
@@ -76,16 +80,32 @@ deposit and half on completion, unless we agree something different here: ____
 
 This is a quote for this job, not the website's starting price.
 
-> **Note for Jess (delete before sending):** only fill in the VAT line once you know whether
-> you charge VAT. Otherwise delete it rather than guess.
-
 > **Note for Jess (delete before sending):** every job gets a custom quote. Check the current
 > starting prices on the Services page and your current pricing notes before you fill in the
 > figures above.
 
-This quote is valid until: ____\
-If you cancel, including what happens to the deposit: ____ (this can't reduce an individual
-customer's legal rights)
+This quote is valid for 30 days from the date at the top.
+
+**Checking the work.** When the work is ready, you have 7 days to check it against the
+acceptance checklist. If I don't hear from you within those 7 days, the work counts as
+accepted. Completion means the work is accepted, so that's when the balance is due.
+
+**Fixes after sign-off.** For 30 days after the work is accepted, I fix anything that doesn't
+work as agreed, free of charge. New features or changes are quoted separately. After those 30
+days, fixes are covered by a Care plan, if you have one, or a new quote.
+
+**If you cancel:**
+
+- before work starts, your deposit is refunded in full;
+- after work starts, I keep the amount that covers the work already done, and refund the rest
+  of the deposit.
+
+If you're an individual rather than a business and we agreed this at a distance, for example
+by email, you usually have 14 days to cancel. I only start work within those 14 days if you
+expressly ask me to in writing. If you then cancel within the 14 days, you pay a proportionate
+amount for the work done up to then.
+
+None of this reduces an individual customer's legal rights.
 
 ## 6. Third-party costs
 
