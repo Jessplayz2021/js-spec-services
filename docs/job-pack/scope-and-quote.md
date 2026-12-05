@@ -97,8 +97,8 @@ days, fixes are covered by a Care plan, if you have one, or a new quote.
 **If you cancel:**
 
 - before work starts, your deposit is refunded in full;
-- after work starts, I keep the amount that covers the work already done, and refund the rest
-  of the deposit.
+- after work starts, you pay for the work already done, never more than the quoted price.
+  If that's less than your deposit, I refund the rest. If it's more, I invoice the difference.
 
 If you're an individual rather than a business and we agreed this at a distance, for example
 by email, you usually have 14 days to cancel. I only start work within those 14 days if you

@@ -37,7 +37,7 @@ different term into that job's quote.
 | Quote valid for | 30 days from the quote date | Scope and quote |
 | VAT | Not VAT registered. Quotes say "No VAT is charged." | Scope and quote |
 | Payment | Half as a deposit before work starts; the balance is due when the work is accepted | Scope and quote, acceptance checklist |
-| Cancelling | Deposit refunded in full before work starts. After that, the amount kept covers the work already done. Individual customers keep their 14-day cancellation right. | Scope and quote |
+| Cancelling | Deposit refunded in full before work starts. After that, you pay for the work already done, up to the quoted price. Individual customers keep their 14-day cancellation right. | Scope and quote |
 | Checking the work | 7 days to check. No reply within 7 days counts as accepted. | Scope and quote, acceptance checklist |
 | Fixes after sign-off | Anything not working as agreed is fixed free for 30 days. New features or changes are quoted. After that, Care or a new quote. | Scope and quote, acceptance checklist, hand-over |
 | Personal data | Where the job handles personal data for the customer, the data-processing terms in "who owns what" apply | Who owns what |
