@@ -93,7 +93,7 @@ test('the public pages give away no machine details', () => {
 
 test('case studies make no claims the repos can’t back up: no stats, users or testimonials', () => {
   const claims = /\b\d+(?:[.,]\d+)?\s?(?:%|percent|users|customers|clients|downloads|installs)\b|testimonial|5[- ]star|award|trusted by|industry[- ]leading|cutting[- ]edge|solutions? provider|passionate/i;
-  for (const file of ['index.html', 'services/index.html', 'work/index.html', 'about/index.html']) {
+  for (const file of ['index.html', 'services/index.html', 'work/index.html', 'garages/index.html', 'about/index.html']) {
     assert.doesNotMatch(textOf(read(file)), claims, file);
   }
 });

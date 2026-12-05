@@ -116,6 +116,7 @@ ${page.body}
       <h2 class="footer-heading">This site</h2>
       <ul>
         <li><a href="/services/">Services and prices</a></li>
+        <li><a href="/garages/">For garages</a></li>
         <li><a href="/work/">Work</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>

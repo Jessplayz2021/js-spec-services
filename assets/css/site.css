@@ -486,6 +486,7 @@ main:focus { outline: none; }
 .audience li { padding: 30px 30px 32px; background: #212826; }
 .audience h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.01em; }
 .audience p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.audience a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Steps */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 16px; }
@@ -504,6 +505,22 @@ main:focus { outline: none; }
 }
 .steps h3 { margin-top: 22px; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
 .steps p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+/* Garages page */
+.garage-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.garage-offer { display: flex; flex-direction: column; padding: 28px 30px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(37, 45, 42, .72); }
+.garage-offer h3 { margin-top: 22px; font-size: 23px; line-height: 1.25; letter-spacing: -.015em; }
+.garage-offer > p { margin-top: 10px; color: var(--text-2); font-size: 16px; line-height: 1.7; }
+.garage-offer .ticks { margin: 14px 0 22px; }
+.garage-offer-foot { display: grid; gap: 8px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line-strong); }
+.garage-offer-foot .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.garage-offer-note { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.garage-offer-note a, .garage-care a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+.garage-offer-foot .text-link { justify-self: start; }
+.garage-care { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; padding: 20px 26px; border: 1px solid #44604f; border-radius: var(--radius); background: rgba(169, 217, 181, .06); }
+.garage-care .icon { margin-top: 4px; color: var(--eco); }
+.garage-care p { color: var(--text-2); font-size: 16px; line-height: 1.7; }
+.work-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Call to action */
 .cta-band { margin-top: var(--space-section); }
@@ -956,6 +973,7 @@ html:not(.js) .js-only, html.js .no-js-only { display: none !important; }
   .service-main, .case-media, .privacy-summary { position: static; }
   .case-flip .case-media { order: 0; }
   .price-board { grid-template-columns: minmax(0, 1fr); }
+  .work-grid-2 { grid-template-columns: minmax(0, 1fr); }
   .cta-inner { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 
@@ -979,7 +997,9 @@ html:not(.js) .js-only, html.js .no-js-only { display: none !important; }
   .job-card-rows > div { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
   .spec-strip { justify-content: flex-start; gap: 12px 22px; }
 
-  .service-grid, .audience, .steps, .principles { grid-template-columns: minmax(0, 1fr); }
+  .service-grid, .audience, .steps, .principles, .garage-offers { grid-template-columns: minmax(0, 1fr); }
+  .garage-offer { padding: 24px 20px 22px; }
+  .garage-care { padding: 18px 20px; }
   .service-card { min-height: 0; }
   .service-card h3 { margin-top: 28px; }
   .work-card { display: flex; }
@@ -1013,4 +1033,11 @@ html:not(.js) .js-only, html.js .no-js-only { display: none !important; }
 @media (max-width: 400px) {
   .job-card-rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .job-card-rows dt { padding-top: 0; }
+}
+
+/* Below 360px (a phone at large zoom) the brand and the Menu button don't both fit: the button
+   keeps its bars and its name for screen readers, and drops the visible word. */
+@media (max-width: 359px) {
+  .nav-toggle { justify-content: center; min-width: 44px; padding: 0 13px; }
+  .nav-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

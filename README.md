@@ -14,6 +14,7 @@ dependencies, no cookies, no analytics and nothing loaded from anywhere else.
 | `/` | Home: the offer, the six services with prices, selected work, who it's for and how it works |
 | `/services/` | Every service with its starting price, who it suits, what's included, and common questions |
 | `/work/` | Case studies: the problem, what was built and how it helps |
+| `/garages/` | For independent garages and automotive businesses: what's on offer, with prices from `data/services.json` and links to the car-related case studies |
 | `/about/` | Who builds it and how |
 | `/contact/` | The enquiry form |
 | `/privacy/` | How enquiry details are handled, in plain English |
@@ -69,6 +70,10 @@ standard prices back. How to keep count of the five places and end the offer:
 **The enquiry email address.** It's `email` in `data/site.json`, used for the form, every
 email link, the structured data and the privacy page. Change it there and rebuild. The
 tests check that no other email address appears anywhere in the repository.
+
+**The garages page.** Its four offers are `GARAGE_OFFERS` in `src/pages.mjs`. Each names the
+service in `data/services.json` it's priced from, so its prices change with that file and follow
+the launch offer switch like every other page.
 
 **Services, wording and case studies.** Service text is in `data/services.json`, case studies
 in `data/work.json`, and page copy in `src/pages.mjs`. Case studies describe real projects

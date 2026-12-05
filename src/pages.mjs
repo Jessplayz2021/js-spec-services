@@ -138,7 +138,7 @@ function home(site, services, work) {
 <section class="section shell" aria-labelledby="who-title">
   ${sectionHead({ eyebrow: '04 / Who it’s for', id: 'who-title', title: raw('Software for businesses, <br>not agency budgets.'), text: `Working with businesses ${site.area}. If you’re not sure whether your job fits, ask.` })}
   <ul class="audience" role="list">
-    <li><h3>Independent garages and automotive</h3><p>Websites that show the work you do, and tools for jobs, parts and vehicles. Most of my own projects are about cars, so you won’t be explaining the basics.</p></li>
+    <li><h3>Independent garages and automotive</h3><p>Websites that show the work you do, and tools for jobs, parts and vehicles. Most of my own projects are about cars, so you won’t be explaining the basics. <a href="/garages/">What I can do for garages</a>.</p></li>
     <li><h3>Engineering and machinery firms</h3><p>Clear websites for technical products, and tools to replace the spreadsheet on the workshop PC. I came to software from mechanical engineering.</p></li>
     <li><h3>Small and local businesses</h3><p>Around Surrey, or anywhere in the UK remotely. A proper website without an agency invoice.</p></li>
     <li><h3>Startups</h3><p>A credible site from day one, and a first version of your product built so it can grow.</p></li>
@@ -355,6 +355,120 @@ ${ctaBand(site)}`;
   return { path: '/about/', current: '/about/', title: 'About', description: 'JS SPEC is Jess Bradford, a self-taught developer who came to software from mechanical engineering. Small, tested, private-by-default software.', body };
 }
 
+// ------------------------------------------------------------------ garages
+
+// What the garages page offers. Each card names the service in data/services.json that it is
+// priced from, so the prices on this page always match the services page.
+export const GARAGE_OFFERS = [
+  {
+    slug: 'single-page-websites',
+    also: 'business-websites',
+    title: 'A website that gets you found',
+    text: 'What you fix, where you are, when you’re open and how to book in, on a fast site that works properly on the phone in your customer’s hand.',
+    points: ['Your services, specialisms, opening hours and directions', 'Search basics: page titles, descriptions and sharing previews', 'On your own domain name, in your name'],
+    note: 'One page to start.',
+  },
+  {
+    slug: 'website-repairs',
+    title: 'Booking and enquiry forms',
+    text: 'A form that asks the right questions up front: the registration, what needs doing and a day that suits. It reaches you ready to reply to, with less back-and-forth.',
+    points: ['Booking requests for services, MOTs and repairs', 'Added to the website you already have, or part of a new one', 'If you need a live online diary, I’ll tell you straight whether a ready-made booking service suits you better'],
+    note: 'Added to the site you already have. On a new website, it’s part of the build.',
+  },
+  {
+    slug: 'bespoke-software',
+    title: 'Simple job and stock tools',
+    text: 'A board showing which cars are in, what each one is waiting on and what’s ready to go. A parts list that isn’t a spreadsheet on the workshop PC.',
+    points: ['Built around how your workshop already runs', 'Your data kept where you want it, including on your own machines', 'No per-seat licences or contract you can’t leave'],
+    note: 'A first version focused on the job that matters most.',
+  },
+  {
+    slug: 'business-automation',
+    title: 'Less repetitive admin',
+    text: 'If someone does the same office job by hand every week, it can usually be automated, leaving the decisions to you.',
+    points: ['Service and MOT reminders, prepared for you to check and send', 'Follow-up emails and the weekly report', 'Copying details from one system into another'],
+    note: 'One small, tested tool for one dull job.',
+  },
+];
+
+function garagesPage(site, services, work) {
+  const bySlug = (slug) => services.services.find((s) => s.slug === slug);
+  const price = (s) => formatPrice(s, services.currency);
+  // A price inside a sentence says so when it's the introductory one, as the home page job card does.
+  const inline = (s) => price(s) + (s.introductory ? ' (introductory price)' : '');
+  const care = services.services.find((s) => s.unit);
+  const repairs = bySlug('website-repairs');
+  const projects = ['garage', 'tune'].map((slug) => work.projects.find((p) => p.slug === slug));
+
+  const body = html`<section class="page-hero page-hero-split shell" aria-labelledby="page-title">
+  <p class="eyeline">Garages and automotive</p>
+  <h1 id="page-title" class="display display-sub">Built for<br><span class="accent">the workshop.</span></h1>
+  <p class="lead">Websites, booking and enquiry forms, and simple tools for jobs and stock, for independent garages, workshops and automotive businesses. Most of my own projects are about cars, so you won’t be explaining the basics.</p>
+</section>
+
+<section class="section section-tight shell" aria-labelledby="offers-title">
+  ${sectionHead({ eyebrow: '01 / What I can do', id: 'offers-title', title: raw('The jobs around <br>the actual job.'), text: 'Pick one, or start small and add to it later. Every price is a starting point, and you’ll know the real one before any work starts.' })}
+  <ul class="garage-offers" role="list">
+    ${GARAGE_OFFERS.map((o, i) => {
+      const s = bySlug(o.slug);
+      const also = o.also ? bySlug(o.also) : null;
+      return html`<li class="garage-offer">
+      <span class="service-num" aria-hidden="true">${pad(i + 1)}</span>
+      <h3>${o.title}</h3>
+      <p>${o.text}</p>
+      <ul class="ticks" role="list">${o.points.map((x) => html`<li>${icon.check}<span>${x}</span></li>`)}</ul>
+      <div class="garage-offer-foot">
+        <p class="price" data-price="${s.slug}"><span class="price-from">from</span> <span class="price-amount">${price(s)}</span>${offerTag(s, services)}</p>
+        <p class="garage-offer-note">${o.note}${also ? html` More pages: <a href="/services/#${also.slug}">${also.name.toLowerCase()}</a> from ${inline(also)}.` : ''}</p>
+        <a class="text-link" href="/services/#${s.slug}">What’s included<span class="sr-only"> in ${s.name.toLowerCase()}</span> ${icon.arrow}</a>
+      </div>
+    </li>`;
+    })}
+  </ul>
+  <div class="garage-care">
+    ${icon.dot}
+    <p>Already have a site that needs work? <a href="/services/#${repairs.slug}">Repairs and improvements</a> start from ${inline(repairs)}. Want someone to keep it up to date? <a href="/services/#${care.slug}">Care</a> is from ${price(care)}.</p>
+  </div>
+  <p class="fine-print">${services.priceNote}</p>${services.offerActive ? html`
+  <p class="fine-print offer-line">${offerLine(services)}</p>` : ''}
+</section>
+
+<section class="section shell" aria-labelledby="garage-work-title">
+  ${sectionHead({ eyebrow: '02 / Built with car data', id: 'garage-work-title', title: raw('Real projects, <br>about cars.'), text: 'These are my own projects, not customer jobs. They show how I work with real car data: clear numbers, a margin of error you can see, and working you can check.' })}
+  <ul class="work-grid work-grid-2" role="list">
+    ${projects.map((p) => html`<li class="work-card">
+      <div class="work-card-media">${picture(p, { sizes: '(min-width: 1100px) 600px, (min-width: 900px) 45vw, 100vw' })}</div>
+      <div class="work-card-body">
+        <p class="kicker">${p.kicker}</p>
+        <h3><a class="stretched" href="/work/#${p.slug}">${p.name}</a></h3>
+        <p>${p.forYou}</p>
+        <span class="text-link" aria-hidden="true">Read the case study ${icon.arrow}</span>
+      </div>
+    </li>`)}
+  </ul>
+  <p class="section-more"><a class="text-link" href="/work/">See all ${work.projects.length} projects ${icon.arrow}</a></p>
+</section>
+
+<section class="section shell" aria-labelledby="garage-know-title">
+  ${sectionHead({ eyebrow: '03 / Good to know', id: 'garage-know-title', title: raw('No jargon. <br>No lock-in.'), text: '' })}
+  <ol class="principles" role="list">
+    <li><span class="principle-num" aria-hidden="true">01</span><h3>A written quote first</h3><p>You know the price and what’s included before any work starts. An enquiry commits you to nothing.</p></li>
+    <li><span class="principle-num" aria-hidden="true">02</span><h3>Everything in your name</h3><p>Your domain, hosting and accounts are yours. Once it’s paid for, the work is yours too, so you’re never tied to me.</p></li>
+    <li><span class="principle-num" aria-hidden="true">03</span><h3>Checked on every screen</h3><p>Every page and form is checked on phones, tablets and desktops before you see it.</p></li>
+    <li><span class="principle-num" aria-hidden="true">04</span><h3>Local or remote</h3><p>Working ${site.area}. Most of the work can be done without anyone leaving the workshop.</p></li>
+  </ol>
+</section>
+
+${ctaBand(site)}`;
+  return {
+    path: '/garages/',
+    current: '/garages/',
+    title: 'For garages and automotive businesses',
+    description: 'Websites, booking forms, job and stock tools and admin automation for independent garages and automotive businesses, with clear starting prices.',
+    body,
+  };
+}
+
 // ------------------------------------------------------------------ contact
 
 function contactPage(site, services) {
@@ -559,6 +673,7 @@ export function pages({ site, services: data, work }) {
     { file: 'index.html', ...home(site, services, work) },
     { file: 'services/index.html', ...servicesPage(site, services) },
     { file: 'work/index.html', ...workPage(site, work) },
+    { file: 'garages/index.html', ...garagesPage(site, services, work) },
     { file: 'about/index.html', ...aboutPage(site) },
     { file: 'contact/index.html', ...contactPage(site, services) },
     { file: 'privacy/index.html', ...privacyPage(site) },
