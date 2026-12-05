@@ -61,10 +61,13 @@ certificate.
 
 ## 7. Sign-off
 
-Days you have to check the work after it's ready: ____\
-If I don't hear back by then: ____ (this can't reduce an individual customer's legal rights)\
-Faults found after sign-off that I fix free of charge, and for how long: ____ (this can't
-reduce an individual customer's legal rights)
+Days you have to check the work after it's ready: 7 days.\
+If I don't hear back by then: the work counts as accepted.\
+Fixes after sign-off: for 30 days after the work is accepted, I fix anything that doesn't work
+as agreed, free of charge. New features or changes are quoted separately. After those 30 days,
+fixes are covered by a Care plan, if you have one, or a new quote.
+
+None of this reduces an individual customer's legal rights.
 
 Please choose one and reply by email, or sign below.
 
@@ -75,4 +78,4 @@ Please choose one and reply by email, or sign below.
 Customer A: ____  Date: ____\
 Jess Bradford, JS SPEC // SERVICES: ____  Date: ____
 
-Once it's accepted, the balance is invoiced as agreed in the quote.
+Once it's accepted, or counts as accepted, the balance is due as agreed in the quote.

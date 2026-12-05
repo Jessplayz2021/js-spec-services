@@ -67,9 +67,28 @@ numbers, booking details and so on. The UK GDPR and the Data Protection Act 2018
 - If something goes wrong with your data on my side, I'll tell you as soon as I know.
 
 Personal data this job involves: [ ] none [ ] yes: ____\
-Written data-processing terms: [ ] not needed (no personal data) [ ] attached: ____ (wording checked by ____)
+Data-processing terms below: [ ] not needed (no personal data) [ ] part of this agreement
 
 Nothing here is a claim that a job meets any law; that depends on how the site or tool is used.
+
+### Data-processing terms
+
+These apply only where this job involves handling personal data on your behalf. You're the
+controller of that data; I'm the processor. I:
+
+- handle it only to do this job, and only on your written instructions (the quote and this
+  note count), and tell you if I think an instruction breaks data protection law;
+- keep it confidential, and make sure anyone else who handles it for me does too;
+- keep it secure, with measures that fit the risk;
+- don't pass it to anyone else to handle without your permission;
+- help you answer requests from people about their own data, and with any security or
+  data protection checks you need to make about this work;
+- tell you without delay if something goes wrong with it on my side;
+- delete it or give it back to you at the end of the job, as you choose, unless the law
+  requires me to keep it;
+- give you the information you need to show these terms are being followed.
+
+This standard wording should be checked by someone qualified before it's first used.
 
 ## Money
 
@@ -85,7 +104,8 @@ Nothing here is a claim that a job meets any law; that depends on how the site o
   the law requires me to keep, such as invoices.
 - If you later move to another provider, everything they need is already in your name.
 
-How long I keep a backup copy of your code after hand-over: ____
+How long I keep a backup copy of your code after hand-over: 90 days, then it's deleted. If
+you're on a Care plan, I keep it for as long as the plan runs.
 
 ## Agreed
 
