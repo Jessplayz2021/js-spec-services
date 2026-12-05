@@ -12,7 +12,7 @@ dependencies, no cookies, no analytics and nothing loaded from anywhere else.
 | Page | What it's for |
 | --- | --- |
 | `/` | Home: the offer, the six services with prices, selected work, who it's for and how it works |
-| `/services/` | Every service with its starting price, who it suits, what's included, and common questions |
+| `/services/` | Every service with its starting price, who it suits, what's included, how a job works from enquiry to hand-over, and common questions |
 | `/work/` | Case studies: the problem, what was built and how it helps |
 | `/about/` | Who builds it and how |
 | `/contact/` | The enquiry form |
@@ -69,6 +69,12 @@ standard prices back. How to keep count of the five places and end the offer:
 **The enquiry email address.** It's `email` in `data/site.json`, used for the form, every
 email link, the structured data and the privacy page. Change it there and rebuild. The
 tests check that no other email address appears anywhere in the repository.
+
+**How a job works.** The nine steps on the services page are `JOB_STAGES` in `src/pages.mjs`.
+They state the standard terms from the [job pack](docs/job-pack/README.md): quote valid for 30
+days, half as a deposit, 2 rounds of changes, 7 days to check, the balance on acceptance and 30
+days of free fixes. `tests/job-terms.test.mjs` fails if the page and the pack stop agreeing, so
+change a term in both places.
 
 **Services, wording and case studies.** Service text is in `data/services.json`, case studies
 in `data/work.json`, and page copy in `src/pages.mjs`. Case studies describe real projects
