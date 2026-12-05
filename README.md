@@ -33,6 +33,7 @@ src/                 the build: page templates (pages.mjs), the shared frame (la
 assets/              CSS, JavaScript and images used by the pages
 tests/               node:test checks for the built site
 tools/serve.mjs      a local preview server
+docs/job-pack/       blank templates for customer jobs (not part of the site)
 ```
 
 Building ahead of time, rather than rendering in the browser, means every page arrives
@@ -91,6 +92,18 @@ mail app opening.
   jsspec.uk), then saved as WebP at 1280 and 640 pixels wide.
 - `docs/screenshots/` holds review screenshots of this site at phone, tablet and desktop
   widths. They are not used by the pages.
+
+## The job pack
+
+`docs/job-pack/` holds blank, plain-English templates used for every customer job: scope and
+quote, acceptance checklist, who owns what, and a hand-over sheet. See its
+[README](docs/job-pack/README.md). They aren't pages: nothing links to them, they aren't in
+the sitemap and the build ignores them.
+
+GitHub Pages serves the whole repository root, though, so these files can still be fetched
+as plain text at `/docs/job-pack/…` (as `docs/screenshots/` can), and the repository is
+public anyway. They must only ever hold blanks and placeholders. **Filled-in copies contain
+customer details and must never be committed**: keep them outside this repository.
 
 ## Deployment
 
