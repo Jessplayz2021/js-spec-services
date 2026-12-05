@@ -2,8 +2,8 @@
 
 > This is not legal advice. Check anything binding before you sign or send it.
 
-**Job:** ____ for Customer A ____  **Quote reference:** ____
-**Checked by Jess on:** ____  **Sent to the customer on:** ____
+**Job:** ____ for Customer A ____  **Quote reference:** ____\
+**I checked it on:** ____  **Sent to the customer on:** ____
 
 "Done" means everything in the agreed scope works as described and every box below is
 ticked, or marked "n/a" with a reason. It doesn't cover anything that was out of scope.
@@ -11,12 +11,12 @@ ticked, or marked "n/a" with a reason. It doesn't cover anything that was out of
 ## 1. The agreed scope
 
 - [ ] Every item listed as in scope in the quote is delivered: ____
-- [ ] Agreed changes since the quote are delivered: ____
+- [ ] Agreed changes since the quote (see the change log in the quote) are delivered: ____
 - [ ] Nothing out of scope has been added without the customer agreeing it
 
 ## 2. Phones, tablets and desktops
 
-- [ ] Checked at phone, tablet and desktop widths (Jess usually checks 375, 440, 820, 1024 and 1440 pixels)
+- [ ] Checked on phones, tablets and desktops. Checked at these screen widths: ____
 - [ ] Nothing spills off the side of the screen; text is readable without zooming
 - [ ] Buttons and links are big enough to tap
 - [ ] Checked in these browsers: ____
@@ -56,14 +56,15 @@ certificate.
 
 - [ ] Hand-over sheet filled in and sent
 - [ ] Every account is in the customer's name and the customer can log in to each one
-- [ ] Jess's access removed, or kept only for agreed Care work (see "who owns what")
+- [ ] My access removed, or kept only for agreed Care work (see "who owns what")
 - [ ] Code, files and notes handed over: ____
 
 ## 7. Sign-off
 
-Days you have to check the work after it's ready: ____
-If I don't hear back by then: ____
-Faults found after sign-off that I fix free of charge, and for how long: ____
+Days you have to check the work after it's ready: ____\
+If I don't hear back by then: ____ (this can't reduce an individual customer's legal rights)\
+Faults found after sign-off that I fix free of charge, and for how long: ____ (this can't
+reduce an individual customer's legal rights)
 
 Please choose one and reply by email, or sign below.
 
@@ -71,7 +72,7 @@ Please choose one and reply by email, or sign below.
 - [ ] **Accepted with small fixes.** These will be done by ____: ____
 - [ ] **Not accepted yet**, because: ____
 
-Customer A: ____  Date: ____
+Customer A: ____  Date: ____\
 Jess Bradford, JS SPEC // SERVICES: ____  Date: ____
 
 Once it's accepted, the balance is invoiced as agreed in the quote.

@@ -36,7 +36,7 @@ Renewal dates to watch: ____
 
 - [ ] You can log in to every account above
 - [ ] Any password shared during the job has been changed
-- [ ] Jess's access removed, or kept only for: ____
+- [ ] My access removed, or kept only for: ____
 
 ## Getting help
 
@@ -55,7 +55,7 @@ in your quote: ____
 | Requests each month | Up to 2 | Up to 4 |
 | Work each month | Up to 30 minutes | Up to 60 minutes |
 | Initial response | Within 2 working days | Same working day for requests received by 7pm |
-| Handling | Standard | Priority |
+| Priority handling | — | Yes |
 
 Both plans:
 
@@ -72,8 +72,11 @@ Both plans:
 
 Your choice: [ ] no plan [ ] Care [ ] Care Pro, starting ____
 
-What the plan covers for this job: ____
+What the plan covers for this job: ____\
 How it's paid, and how to cancel (including any notice): ____
+
+> **Note for Jess (delete before sending):** the plans above are described for websites. For
+> automation or tool jobs, use "What the plan covers for this job" to say what's included.
 
 ## Not covered
 
@@ -89,5 +92,5 @@ Unless it's in a Care plan or a separate quote:
 
 ## Confirmed
 
-Customer A: ____  Date: ____
+Customer A: ____  Date: ____\
 Jess Bradford, JS SPEC // SERVICES: ____  Date: ____
