@@ -16,6 +16,55 @@ function offerLine(services) {
 
 export const BUDGETS = ['Under £250', '£250 to £500', '£500 to £1,000', '£1,000 to £2,500', 'Over £2,500', 'Not sure yet'];
 
+// How a job works, from first email to after hand-over. These are the standard terms from
+// docs/job-pack/README.md: change one here and change it in the job pack too.
+export const JOB_STAGES = [
+  {
+    label: 'Before you pay anything',
+    steps: [
+      ['Enquiry', 'Tell me about the job, with the enquiry form or plain email. A rough idea is plenty.'],
+      ['A free chat', 'We talk it through, by email or a call, so I understand what you actually need. It costs nothing and commits you to nothing.'],
+      ['Written scope and quote', 'What’s in, what’s out, the price and the timeline, all in writing. The quote is valid for 30 days.'],
+    ],
+  },
+  {
+    label: 'The build',
+    steps: [
+      ['Half as a deposit', 'Say yes in writing and pay half the price as a deposit. Work starts once it arrives.'],
+      ['Build, with 2 rounds of changes', 'You see it as it comes together, with 2 rounds of changes before sign-off. Any extra rounds are priced first.'],
+      ['7 days to check', 'When it’s ready, you have 7 days to check it against what we agreed. If I don’t hear back, it counts as accepted.'],
+    ],
+  },
+  {
+    label: 'Hand-over and after',
+    steps: [
+      ['The balance on acceptance', 'The other half is due on completion, which means once the work is accepted.'],
+      ['Hand-over', 'You get the work, notes on how it works and a hand-over sheet listing where everything lives.'],
+      ['30 days of free fixes', 'Anything that doesn’t work as agreed is fixed free for 30 days. After that, a Care plan covers your website, if you want one, or fixes are quoted.'],
+    ],
+  },
+];
+
+function jobSteps() {
+  let n = 0;
+  return html`<section class="section shell how-job" id="how-a-job-works" aria-labelledby="how-job-title">
+  ${sectionHead({ eyebrow: 'How a job works', id: 'how-job-title', title: raw('From first email <br>to hand-over.'), text: 'The same nine steps for every job, so you always know what happens next and when money changes hands.' })}
+  <ol class="job-stages" role="list">
+    ${JOB_STAGES.map((stage, k) => html`<li class="job-stage">
+      <h3 class="job-stage-label"><span class="mono" aria-hidden="true">${pad(k + 1)}</span> ${stage.label}</h3>
+      <ol class="job-steps" role="list">
+        ${stage.steps.map(([title, text]) => { n += 1; return html`<li><span class="job-step-num" aria-hidden="true">${pad(n)}</span><div><h4>${title}</h4><p>${text}</p></div></li>`; })}
+      </ol>
+    </li>`)}
+  </ol>
+  <div class="job-own">
+    ${icon.lock}
+    <p><strong>Every account is in your name.</strong> Your domain, hosting and anything else the job needs are opened in your name, with your email address, and stay yours. Once it’s paid for, the bespoke work I built for you is yours too.</p>
+  </div>
+  <p class="fine-print">These are the standard terms. If your job needs something different, it’s written into your quote. None of this reduces your legal rights if you’re buying as an individual. Care plans and their prices are under <a href="#website-maintenance">website maintenance</a>.</p>
+</section>`;
+}
+
 function sectionHead({ eyebrow, title, id, text }) {
   return html`<div class="section-head">
     <div>
@@ -155,10 +204,13 @@ function home(site, services, work) {
     <li><span class="step-num" aria-hidden="true">3</span><h3>You decide</h3><p>No obligation. If it isn’t right for you, that’s the end of it.</p></li>
     <li><span class="step-num" aria-hidden="true">4</span><h3>I build, test and hand over</h3><p>You see progress along the way, and get something tested and explained.</p></li>
   </ol>
+  <p class="section-more"><a class="text-link" href="/services/#how-a-job-works">How a job works, step by step ${icon.arrow}</a></p>
 </section>
 
 ${ctaBand(site)}`;
 
+  // Structured data for search engines, built from data/site.json and data/services.json.
+  // On purpose there's no rating, review, street address or phone number.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -172,7 +224,7 @@ ${ctaBand(site)}`;
     sameAs: [site.portfolio, site.github],
     makesOffer: services.services.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
+      itemOffered: { '@type': 'Service', name: s.name, description: s.summary, url: `${site.url}/services/#${s.slug}` },
       priceSpecification: { '@type': s.unit ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: s.price, priceCurrency: 'GBP', ...(s.unit ? { unitText: 'MONTH' } : {}) },
       ...(s.introductory ? { description: services.launchOffer.summary } : {}),
     })),
@@ -239,6 +291,8 @@ function servicesPage(site, services) {
   </section>`)}
 </div>
 
+${jobSteps()}
+
 <section class="section shell faq" aria-labelledby="faq-title">
   ${sectionHead({ eyebrow: 'Before you ask', id: 'faq-title', title: 'Questions about prices', text: '' })}
   <div class="faq-list">
@@ -246,6 +300,7 @@ function servicesPage(site, services) {
     <details><summary>What happens when the introductory prices end?</summary><p>New quotes go back to the standard starting prices. A quote you’ve accepted and paid the deposit on keeps the price we agreed. If the places run out before your deposit is paid, your quote moves to the standard price, and I’ll tell you before any work starts.</p></details>` : ''}
     <details><summary>Does an enquiry cost anything?</summary><p>No. Asking is free and commits you to nothing. You’ll get a price for your job, and nothing happens unless you say yes.</p></details>
     <details><summary>How do I pay?</summary><p>For fixed-price projects, 50% is paid up front as a deposit and the other 50% on completion, unless we agree something different.</p></details>
+    <details><summary>What if I change my mind?</summary><p>Before work starts, your deposit is refunded in full. After that, you pay for the work already done, never more than the quoted price. If you’re buying as an individual rather than a business, you keep your 14-day cancellation right.</p></details>
     <details><summary>What if the job changes?</summary><p>Your fixed quote covers the requirements we agree at the start. Anything outside that is quoted separately, and nothing extra goes ahead until you’ve agreed the price.</p></details>
     <details><summary>Do I have to pay monthly?</summary><p>Only if you want maintenance. Everything else is priced as a one-off job. Any recurring costs or third-party services, such as a domain name or hosting, are agreed with you before anything is set up.</p></details>
     <details><summary>Can you work with what I’ve already got?</summary><p>Usually, yes: that’s what repairs and improvements are for. If your current platform rules out a proper fix, I’ll tell you before you spend anything.</p></details>
@@ -371,6 +426,7 @@ function contactPage(site, services) {
       <li><span aria-hidden="true">2</span><p><strong>I reply</strong> with questions, ideas and a clear price. I aim to reply within two working days.</p></li>
       <li><span aria-hidden="true">3</span><p><strong>You decide.</strong> No obligation and no follow-up sales emails.</p></li>
     </ol>
+    <p class="next-more"><a href="/services/#how-a-job-works">How a job works, from quote to hand-over</a></p>
   </section>
 </section>
 
