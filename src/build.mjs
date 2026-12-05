@@ -24,6 +24,12 @@ export function validateServices(data) {
   if (!data || !Array.isArray(data.services) || data.services.length === 0) throw new Error('data/services.json needs a non-empty "services" list.');
   if (typeof data.currency !== 'string' || !data.currency) problems.push('"currency" must be a symbol such as "£".');
   if (typeof data.priceNote !== 'string' || !data.priceNote.trim()) problems.push('"priceNote" must explain that prices are indicative.');
+  const offer = data.launchOffer;
+  if (!offer || typeof offer !== 'object' || typeof offer.active !== 'boolean') problems.push('"launchOffer.active" must be true or false.');
+  else if (offer.active) {
+    for (const key of ['label', 'summary']) if (typeof offer[key] !== 'string' || !offer[key].trim()) problems.push(`"launchOffer.${key}" is missing.`);
+    if (!Array.isArray(offer.terms) || !offer.terms.length || offer.terms.some((x) => typeof x !== 'string' || !x.trim())) problems.push('"launchOffer.terms" must be a list of sentences.');
+  }
   const seen = new Set();
   data.services.forEach((s, k) => {
     const where = `services[${k}]${s && s.name ? ` (${s.name})` : ''}`;
@@ -34,6 +40,10 @@ export function validateServices(data) {
     if (typeof s.name !== 'string' || !s.name.trim()) problems.push(`${where}: "name" is missing.`);
     if (!Number.isFinite(s.startingPrice) || s.startingPrice <= 0) problems.push(`${where}: "startingPrice" must be a number above 0.`);
     if (typeof s.unit !== 'string') problems.push(`${where}: "unit" must be a string ("" or "/month").`);
+    if ('introductoryPrice' in s) {
+      if (!Number.isFinite(s.introductoryPrice) || s.introductoryPrice <= 0 || !(s.introductoryPrice < s.startingPrice)) problems.push(`${where}: "introductoryPrice" must be a number above 0 and below "startingPrice".`);
+      if (s.unit) problems.push(`${where}: monthly plans keep their usual price, so they have no "introductoryPrice".`);
+    }
     for (const key of ['short', 'summary']) if (typeof s[key] !== 'string' || !s[key].trim()) problems.push(`${where}: "${key}" is missing.`);
     for (const key of ['whoFor', 'included']) if (!Array.isArray(s[key]) || !s[key].length || s[key].some((x) => typeof x !== 'string' || !x.trim())) problems.push(`${where}: "${key}" must be a list of sentences.`);
   });

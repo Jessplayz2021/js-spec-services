@@ -59,6 +59,12 @@ page, the contact form's service list and the job card on the home page come fro
 file. The build refuses data with a missing or invalid price. Prices are shown as "from £X"
 with a note that they are indicative starting prices, not quotes.
 
+**The launch offer.** `startingPrice` is the standard price. While `launchOffer.active` is
+`true` in `data/services.json`, services with an `introductoryPrice` show that instead, labelled
+as an introductory price, everywhere a price appears. Set it to `false` and rebuild to put the
+standard prices back. How to keep count of the five places and end the offer:
+[`docs/launch-offer.md`](docs/launch-offer.md).
+
 **The enquiry email address.** It's `email` in `data/site.json`, used for the form, every
 email link, the structured data and the privacy page. Change it there and rebuild. The
 tests check that no other email address appears anywhere in the repository.

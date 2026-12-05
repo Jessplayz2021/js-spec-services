@@ -1,8 +1,18 @@
 // Every page's content. Prices, services and case studies come from data/*.json.
-import { html, raw, formatPrice, longDate } from './html.mjs';
+import { html, raw, formatPrice, longDate, withActivePrices } from './html.mjs';
 import { icon } from './layout.mjs';
 
 const pad = (n) => String(n).padStart(2, '0');
+
+// The small label beside a price while its introductory (launch) price is on show.
+function offerTag(s, services) {
+  return s.introductory ? html` <span class="price-tag">${services.launchOffer.label}</span>` : '';
+}
+
+// One line about the launch offer, linking to the full terms on the services page.
+function offerLine(services) {
+  return html`${services.launchOffer.summary} <a href="/services/#launch-offer">How the introductory prices work</a>.`;
+}
 
 export const BUDGETS = ['Under £250', '£250 to £500', '£500 to £1,000', '£1,000 to £2,500', 'Over £2,500', 'Not sure yet'];
 
@@ -47,8 +57,8 @@ function externalLink(link) {
 function home(site, services, work) {
   const oneOff = services.services.filter((s) => !s.unit);
   const monthly = services.services.filter((s) => s.unit);
-  const cheapest = oneOff.reduce((a, b) => (b.startingPrice < a.startingPrice ? b : a));
-  const fromParts = [formatPrice(cheapest, services.currency) + ' one-off', ...monthly.map((s) => formatPrice(s, services.currency))];
+  const cheapest = oneOff.reduce((a, b) => (b.price < a.price ? b : a));
+  const fromParts = [formatPrice(cheapest, services.currency) + ' one-off' + (cheapest.introductory ? ' (introductory)' : ''), ...monthly.map((s) => formatPrice(s, services.currency))];
   const featured = work.projects.filter((p) => p.featured);
 
   const body = html`<section class="hero shell" aria-labelledby="hero-title">
@@ -91,11 +101,12 @@ function home(site, services, work) {
       <span class="service-num" aria-hidden="true">${pad(i + 1)}</span>
       <h3><a class="stretched" href="/services/#${s.slug}">${s.name}</a></h3>
       <p>${s.short}</p>
-      <p class="price" data-price="${s.slug}"><span class="price-from">from</span> <span class="price-amount">${formatPrice(s, services.currency)}</span></p>
+      <p class="price" data-price="${s.slug}"><span class="price-from">from</span> <span class="price-amount">${formatPrice(s, services.currency)}</span>${offerTag(s, services)}</p>
       <span class="card-arrow" aria-hidden="true">${icon.arrow}</span>
     </li>`)}
   </ul>
-  <p class="fine-print">${services.priceNote}</p>
+  <p class="fine-print">${services.priceNote}</p>${services.offerActive ? html`
+  <p class="fine-print offer-line">${offerLine(services)}</p>` : ''}
 </section>
 
 <section class="section shell" aria-labelledby="why-title">
@@ -162,7 +173,8 @@ ${ctaBand(site)}`;
     makesOffer: services.services.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
-      priceSpecification: { '@type': s.unit ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: s.startingPrice, priceCurrency: 'GBP', ...(s.unit ? { unitText: 'MONTH' } : {}) },
+      priceSpecification: { '@type': s.unit ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: s.price, priceCurrency: 'GBP', ...(s.unit ? { unitText: 'MONTH' } : {}) },
+      ...(s.introductory ? { description: services.launchOffer.summary } : {}),
     })),
   };
 
@@ -182,14 +194,19 @@ function servicesPage(site, services) {
   <div class="price-board">
     <div class="price-board-intro">
       <h2 id="price-board-title" class="price-board-title">Starting prices</h2>
-      <p class="price-note">${icon.lock}<span>${services.priceNote}</span></p>
+      <p class="price-note">${icon.lock}<span>${services.priceNote}</span></p>${services.offerActive ? html`
+      <div class="offer-note" id="launch-offer">
+        <h3>Introductory prices</h3>
+        <p>${services.launchOffer.summary}</p>
+        <ul class="ticks" role="list">${services.launchOffer.terms.map((x) => html`<li>${icon.check}<span>${x}</span></li>`)}</ul>
+      </div>` : ''}
     </div>
     <div class="price-board-main">
       <table class="price-table">
         <caption class="sr-only">Starting price for each service</caption>
         <thead><tr><th scope="col">Service</th><th scope="col">From</th></tr></thead>
         <tbody>
-          ${services.services.map((s) => html`<tr><th scope="row"><a href="#${s.slug}">${s.name}</a></th><td class="mono" data-price="${s.slug}">${formatPrice(s, services.currency)}</td></tr>`)}
+          ${services.services.map((s) => html`<tr><th scope="row"><a href="#${s.slug}">${s.name}</a></th><td class="mono" data-price="${s.slug}">${formatPrice(s, services.currency)}${offerTag(s, services)}</td></tr>`)}
         </tbody>
       </table>
       <div class="price-board-cta">
@@ -205,7 +222,7 @@ function servicesPage(site, services) {
     <div class="service-main">
       <p class="service-index" aria-hidden="true">${pad(i + 1)} / ${pad(services.services.length)}</p>
       <h2 id="${s.slug}-title">${s.name}</h2>
-      <p class="service-price" data-price="${s.slug}"><span class="price-from">from</span> <span class="price-amount">${formatPrice(s, services.currency)}</span></p>
+      <p class="service-price" data-price="${s.slug}"><span class="price-from">from</span> <span class="price-amount">${formatPrice(s, services.currency)}</span>${offerTag(s, services)}</p>
       <p class="service-summary">${s.summary}</p>
       <a class="btn btn-secondary" href="/contact/?service=${s.slug}">Enquire about this <span class="sr-only">(${s.name})</span>${icon.arrow}</a>
     </div>
@@ -225,7 +242,8 @@ function servicesPage(site, services) {
 <section class="section shell faq" aria-labelledby="faq-title">
   ${sectionHead({ eyebrow: 'Before you ask', id: 'faq-title', title: 'Questions about prices', text: '' })}
   <div class="faq-list">
-    <details><summary>Why “from”?</summary><p>Because a three-page site for a sole trader and a twelve-page site with a booking system aren’t the same job. The starting price is where each service begins; your price depends on what you actually need, and you’ll know it before anything starts.</p></details>
+    <details><summary>Why “from”?</summary><p>Because a three-page site for a sole trader and a twelve-page site with a booking system aren’t the same job. The starting price is where each service begins; your price depends on what you actually need, and you’ll know it before anything starts.</p></details>${services.offerActive ? html`
+    <details><summary>What happens when the introductory prices end?</summary><p>New quotes go back to the standard starting prices. A quote you’ve already accepted keeps the price we agreed.</p></details>` : ''}
     <details><summary>Does an enquiry cost anything?</summary><p>No. Asking is free and commits you to nothing. You’ll get a price for your job, and nothing happens unless you say yes.</p></details>
     <details><summary>How do I pay?</summary><p>For fixed-price projects, 50% is paid up front as a deposit and the other 50% on completion, unless we agree something different.</p></details>
     <details><summary>What if the job changes?</summary><p>Your fixed quote covers the requirements we agree at the start. Anything outside that is quoted separately, and nothing extra goes ahead until you’ve agreed the price.</p></details>
@@ -236,12 +254,13 @@ function servicesPage(site, services) {
 </section>
 
 ${ctaBand(site, { href: '/work/', label: 'See the work' })}`;
-  const oneOff = services.services.filter((s) => !s.unit).sort((a, b) => a.startingPrice - b.startingPrice);
+  const oneOff = services.services.filter((s) => !s.unit).sort((a, b) => a.price - b.price);
   const monthly = services.services.filter((s) => s.unit);
   const price = (s) => formatPrice(s, services.currency);
   const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
   const count = words[services.services.length] || String(services.services.length);
-  const description = `${count} services with clear starting prices: from ${price(oneOff[0])} for ${oneOff[0].name.toLowerCase()} to ${price(oneOff[oneOff.length - 1])} for ${oneOff[oneOff.length - 1].name.toLowerCase()}${monthly.length ? `, and ${monthly[0].name.toLowerCase()} from ${price(monthly[0])}` : ''}.`;
+  const opening = services.offerActive ? 'Introductory starting prices for my first five paying customers' : `${count} services with clear starting prices`;
+  const description = `${opening}: from ${price(oneOff[0])} for ${oneOff[0].name.toLowerCase()} to ${price(oneOff[oneOff.length - 1])} for ${oneOff[oneOff.length - 1].name.toLowerCase()}${monthly.length ? `, and ${monthly[0].name.toLowerCase()} from ${price(monthly[0])}` : ''}.`;
   return { path: '/services/', current: '/services/', title: 'Services and prices', description, body };
 }
 
@@ -386,7 +405,10 @@ function contactPage(site, services) {
           <div class="select-wrap">
             <select id="f-service" name="service" required>
               <option value="">Choose a service</option>
-              ${services.services.map((s) => html`<option value="${s.slug}" data-name="${s.name}">${s.name} (from ${formatPrice(s, services.currency)})</option>`)}
+              ${services.services.map((s) => {
+                const shown = `from ${formatPrice(s, services.currency)}${s.introductory ? `, ${services.launchOffer.label.toLowerCase()}` : ''}`;
+                return html`<option value="${s.slug}" data-name="${s.name}" data-price="${shown}">${s.name} (${shown})</option>`;
+              })}
               <option value="not-sure" data-name="Not sure yet">Not sure yet</option>
             </select>
           </div>
@@ -449,7 +471,8 @@ function contactPage(site, services) {
     <section class="aside-card aside-quiet" aria-labelledby="know-title">
       <h2 id="know-title">Good to know</h2>
       <ul class="ticks" role="list">
-        <li>${icon.check}<span>An enquiry commits you to nothing.</span></li>
+        <li>${icon.check}<span>An enquiry commits you to nothing.</span></li>${services.offerActive ? html`
+        <li>${icon.check}<span>${offerLine(services)}</span></li>` : ''}
         <li>${icon.check}<span>This form doesn’t send or store anything itself. It only prepares an email.</span></li>
         <li>${icon.check}<span>Working ${site.area}.</span></li>
         <li>${icon.check}<span>How your details are handled: <a href="/privacy/">privacy</a>.</span></li>
@@ -526,7 +549,8 @@ function notFound() {
   return { path: '/404.html', current: '', title: 'Page not found', description: 'This page doesn’t exist or has moved. Head back to JS SPEC // SERVICES for websites, automation and bespoke software.', body, noindex: true, file: '404.html' };
 }
 
-export function pages({ site, services, work }) {
+export function pages({ site, services: data, work }) {
+  const services = withActivePrices(data);
   return [
     { file: 'index.html', ...home(site, services, work) },
     { file: 'services/index.html', ...servicesPage(site, services) },
