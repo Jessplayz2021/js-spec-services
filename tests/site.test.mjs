@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSite, loadData } from '../src/build.mjs';
 import { CSP } from '../src/layout.mjs';
-import { PAGES, read, exists, json, attrs, meta, decode } from './helpers.mjs';
+import { PAGES, read, exists, json, attrs, meta, decode, tags, idRefs } from './helpers.mjs';
 
 const site = json('data/site.json');
 const pages = Object.fromEntries(Object.entries(PAGES).map(([url, file]) => [url, read(file)]));
@@ -73,6 +73,27 @@ test('internal links and anchors all lead somewhere real', () => {
       const target = pathOnly === '' ? url : pathOnly;
       assert.ok(PAGES[target], `${url}: link to ${href} has no page`);
       if (hash) assert.ok(ids[target].has(hash), `${url}: ${href} points to a missing #${hash}`);
+    }
+  }
+});
+
+test('every id on a page is unique, non-empty and has no spaces', () => {
+  for (const [url, html] of Object.entries(pages)) {
+    const seen = new Set();
+    for (const { name, attrs: a } of tags(html)) {
+      if (!('id' in a)) continue;
+      assert.match(a.id, /^\S+$/, `${url}: <${name} id="${a.id}"> must be one word`);
+      assert.ok(!seen.has(a.id), `${url}: id="${a.id}" is used more than once`);
+      seen.add(a.id);
+    }
+  }
+});
+
+test('labels, ARIA references and in-page links point at an id on the same page', () => {
+  for (const [url, html] of Object.entries(pages)) {
+    const ids = new Set(tags(html).filter((t) => 'id' in t.attrs).map((t) => t.attrs.id));
+    for (const ref of idRefs(html)) {
+      assert.ok(ids.has(ref.id), `${url}: ${ref.attr}="${ref.value}" points at a missing id "${ref.id}"`);
     }
   }
 });
