@@ -60,3 +60,35 @@ export function decode(text) {
 export function textOf(html) {
   return decode(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 }
+
+/** Every start tag as { name, attrs }, skipping comments and the insides of scripts (JSON-LD is data, not markup). */
+export function tags(html) {
+  const markup = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi, '$1$2');
+  const out = [];
+  for (const m of markup.matchAll(/<([a-zA-Z][\w-]*)((?:\s+[^\s"'>/=]+(?:="[^"]*")?)*)\s*\/?>/g)) {
+    const found = {};
+    for (const a of m[2].matchAll(/([^\s"'>/=]+)(?:="([^"]*)")?/g)) {
+      const name = a[1].toLowerCase();
+      if (!(name in found)) found[name] = a[2] === undefined ? '' : decode(a[2]);
+    }
+    out.push({ name: m[1].toLowerCase(), attrs: found });
+  }
+  return out;
+}
+
+/** Attributes whose value names one id on the same page, or a space-separated list of them. */
+export const ID_REF_ATTRS = ['for', 'list', 'form', 'aria-activedescendant', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns'];
+
+/** Every reference from one element to another by id on the same page: { attr, value, id }. An empty value counts as a reference to "". */
+export function idRefs(html) {
+  const out = [];
+  for (const { name, attrs: a } of tags(html)) {
+    for (const attr of ID_REF_ATTRS) {
+      if (!(attr in a)) continue;
+      const ids = a[attr].trim().split(/\s+/);
+      for (const id of ids) out.push({ attr: `<${name} ${attr}>`, value: a[attr], id });
+    }
+    if (name === 'a' && 'href' in a && a.href.startsWith('#')) out.push({ attr: '<a href>', value: a.href, id: a.href.slice(1) });
+  }
+  return out;
+}
