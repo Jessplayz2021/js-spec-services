@@ -401,7 +401,7 @@ function aboutPage(site) {
     <li>JavaScript</li><li>Node.js</li><li>HTML</li><li>CSS</li><li>Python</li><li>SQLite</li><li>Git</li><li>GitHub Pages</li><li>Automation</li><li>Networking</li>
   </ul>
   <p class="section-more about-links">
-    <a class="text-link" href="${site.portfolio}">My portfolio at jsspec.uk ${icon.out}</a>
+    <a class="text-link" href="${site.portfolio}">My portfolio at portfolio.jsspec.uk ${icon.out}</a>
     <a class="text-link" href="${site.github}">My GitHub ${icon.out}</a>
   </p>
 </section>
