@@ -126,7 +126,7 @@ ${page.body}
     <div class="footer-col">
       <h2 class="footer-heading">Elsewhere</h2>
       <ul>
-        <li><a href="${site.portfolio}">jsspec.uk</a></li>
+        <li><a href="${site.portfolio}">portfolio.jsspec.uk</a></li>
         <li><a href="${site.github}">GitHub</a></li>
         <li><a href="${site.source}">This site's source</a></li>
       </ul>

@@ -99,7 +99,7 @@ test('labels, ARIA references and in-page links point at an id on the same page'
 });
 
 test('external links are https and go only to places we mean', () => {
-  const allowed = /^https:\/\/(?:jsspec\.uk|onenudge\.jsspec\.uk|tune\.jsspec\.uk|services\.jsspec\.uk|github\.com\/Jessplayz2021(?:\/(?:OneNudge|js-spec-tune|js-spec-garage|JSspec-portfolio|js-spec-services))?|docs\.github\.com\/en\/site-policy\/privacy-policies\/github-general-privacy-statement|ico\.org\.uk\/make-a-complaint)\/?(?:[\w./-]*)$/;
+  const allowed = /^https:\/\/(?:jsspec\.uk|portfolio\.jsspec\.uk|onenudge\.jsspec\.uk|tune\.jsspec\.uk|services\.jsspec\.uk|github\.com\/Jessplayz2021(?:\/(?:OneNudge|js-spec-tune|js-spec-garage|JSspec-portfolio|js-spec-services))?|docs\.github\.com\/en\/site-policy\/privacy-policies\/github-general-privacy-statement|ico\.org\.uk\/make-a-complaint)\/?(?:[\w./-]*)$/;
   for (const [url, html] of Object.entries(pages)) {
     for (const href of attrs(html, 'a', 'href')) {
       if (!/^https?:/.test(href)) continue;

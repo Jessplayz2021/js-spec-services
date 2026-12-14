@@ -62,7 +62,7 @@ test('the only email address is the public business one (plus example.com placeh
 // Allow-lists, not deny-lists: this file is public, so it names only what may be linked, never
 // what must stay private.
 const PUBLIC_REPOS = ['JSspec-portfolio', 'OneNudge', 'js-spec-tune', 'js-spec-garage', 'js-spec-services'];
-const PUBLIC_SITES = /^https:\/\/(?:jsspec\.uk|onenudge\.jsspec\.uk|tune\.jsspec\.uk|services\.jsspec\.uk)(?:\/|$)/;
+const PUBLIC_SITES = /^https:\/\/(?:jsspec\.uk|portfolio\.jsspec\.uk|onenudge\.jsspec\.uk|tune\.jsspec\.uk|services\.jsspec\.uk)(?:\/|$)/;
 const REPO_LINK = /github\.com\/Jessplayz2021\/([\w.-]+)/g;
 
 test('every GitHub link goes to a public repository on the list', () => {

@@ -53,7 +53,7 @@
     },
     {
       "slug": "portfolio",
-      "name": "jsspec.uk",
+      "name": "portfolio.jsspec.uk",
       "kicker": "Website",
       "featured": false,
       "visibility": "public",
@@ -67,12 +67,12 @@
         "JavaScript"
       ],
       "image": "portfolio",
-      "alt": "The jsspec.uk home page: Jess Bradford's name, a short introduction and a featured project card.",
+      "alt": "The portfolio.jsspec.uk home page: Jess Bradford's name, a short introduction and a featured project card.",
       "imageNote": "",
       "links": [
         {
-          "label": "Visit jsspec.uk",
-          "href": "https://jsspec.uk"
+          "label": "Visit portfolio.jsspec.uk",
+          "href": "https://portfolio.jsspec.uk"
         },
         {
           "label": "Source on GitHub",
