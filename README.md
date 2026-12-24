@@ -131,3 +131,7 @@ Pages running Jekyll. Once the DNS record is in place, Pages needs the custom do
 ## Licence
 
 All rights reserved. The code is public so the work can be seen; it isn't licensed for reuse.
+
+### Try the garage job board
+
+Open `/garages/#job-board`. Pick a fictional car and fit or return a part. Labour changes in half hours. Each job retains its own estimate and status until a reset or reload. The sample labour rate is for the fictional workshop. No customer input, persistence or booking is involved. Without JavaScript an example explains the workflow. Edit the examples in `assets/js/garage.js` and rebuild.
