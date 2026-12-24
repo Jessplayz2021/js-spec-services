@@ -1,3 +1,4 @@
+import { garageDemo } from './garage.js';
 // Page behaviour: the mobile menu and the enquiry form. Everything works without this file too:
 // the menu shows as a row of links and the form falls back to the browser's own checks.
 import { validate, composeEmail, mailtoHref, plainText, todayIso, MAILTO_SOFT_LIMIT } from './enquiry.js';
@@ -233,3 +234,5 @@ function setUpEnquiry() {
 setUpMenu();
 setUpCopyButtons();
 setUpEnquiry();
+
+garageDemo(document.querySelector('[data-demo-board]'));

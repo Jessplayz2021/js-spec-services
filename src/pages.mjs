@@ -1,5 +1,6 @@
 // Every page's content. Prices, services and case studies come from data/*.json.
 import { html, raw, formatPrice, longDate, withActivePrices } from './html.mjs';
+import { bays, stages } from '../assets/js/garage.js';
 import { icon } from './layout.mjs';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -486,6 +487,30 @@ function garagesPage(site, services, work) {
   </div>
   <p class="fine-print">${services.priceNote}</p>${services.offerActive ? html`
   <p class="fine-print offer-line">${offerLine(services)}</p>` : ''}
+</section>
+
+<section class="section section-tight shell" id="job-board" aria-labelledby="board-title">
+  <p class="eyeline">Interactive demo · Fictional jobs</p>
+  <h2 id="board-title">A morning in the workshop</h2>
+  <p>Pick a car, fit a part and adjust the labour. See the stock count and estimate change together. These are example costs. Nothing is saved or sent.</p>
+  <noscript><p>For example, fitting a set of brake pads takes one set out of stock and adds its cost to the job. Turn on JavaScript to try the board.</p></noscript>
+  <div class="bay-board" data-demo-board hidden>
+    <div class="bay-list">
+      <p class="kicker" data-garage="summary"></p>
+      ${bays.map((job, i) => html`<button type="button" data-bay="${i}"><strong>${job.car}</strong> · ${job.work}<small>${stages[job.step]}</small></button>`)}
+    </div>
+    <div class="bay-card">
+      <h3 data-garage="title"></h3>
+      <div class="bay-line"><div>Labour <strong data-garage="labour"></strong></div>
+        <div><button type="button" data-garage="minus" aria-label="Remove half an hour">−</button>
+        <button type="button" data-garage="plus" aria-label="Add half an hour">+</button></div>
+      </div>
+      <div class="bay-line"><span data-garage="part"></span><button type="button" data-garage="fit"></button></div>
+      <div class="bay-line"><p aria-live="polite">Estimate <strong data-garage="total"></strong></p><button class="btn btn-primary" type="button" data-garage="advance"></button></div>
+      <button type="button" class="bay-reset" data-garage="reset">Reset demo</button>
+    </div>
+  </div>
+  <a class="text-link" href="/contact/">Talk about your own workshop ${icon.arrow}</a>
 </section>
 
 <section class="section shell" aria-labelledby="garage-work-title">
